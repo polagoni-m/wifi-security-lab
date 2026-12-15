@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install "pytest>=7"
+      - run: python -m pip install "pytest>=7" "cryptography>=41"
       - run: python -m pytest tests/unit -q
       - name: no key material in tree
         run: |
