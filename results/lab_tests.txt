@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
-rootdir: /home/mayank/ws/wifi-security-lab
+rootdir: /work/wifi-security-lab
 configfile: pyproject.toml
 plugins: typeguard-4.1.5, colcon-core-0.21.3, cov-4.1.0
 collecting ... collected 55 items
