@@ -92,3 +92,24 @@ def verify_mic(kck: bytes, pdu: bytes, key: EapolKey) -> Optional[bool]:
     if m is None:
         return None
     return hmac.compare_digest(m, key.mic[:16])
+
+
+def check_psk_handshake(cap, passphrase: str):
+    """Re-derive the PTK for every M1/M2 pair in a capture and verify each
+    MIC-bearing EAPOL-Key frame.  Returns [(label, replay_counter, ok)],
+    where ok is None for unsupported descriptor versions."""
+    if not cap.keys or not cap.ssid:
+        return []
+    pmk = pmk_from_passphrase(passphrase, cap.ssid)
+    out = []
+    anonce = ptk = None
+    aa = spa = None
+    for k in cap.keys:
+        if k.label == "M1":
+            anonce, aa, ptk = k.key.nonce, k.frame.addr2, None
+        elif k.label == "M2" and anonce is not None:
+            spa = k.frame.addr2
+            ptk = derive_ptk(pmk, aa, spa, anonce, k.key.nonce, k.key.version)
+        if k.key.has(0x0100) and ptk is not None:
+            out.append((k.label, k.key.replay_counter, verify_mic(ptk[:16], k.pdu, k.key)))
+    return out
