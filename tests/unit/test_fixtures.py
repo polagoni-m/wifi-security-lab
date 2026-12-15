@@ -42,8 +42,11 @@ def test_psk_wrong_fixture():
     assert set(c.key_labels()) == {"M1", "M2"}
     m1 = [k.key.replay_counter for k in c.keys if k.label == "M1"]
     assert m1 == sorted(m1) and len(set(m1)) == len(m1) >= 2
-    assert all(ok is False for *_, ok in crypto.check_psk_handshake(c, PSK))
-    assert all(ok is True for *_, ok in crypto.check_psk_handshake(c, WRONG))
+    good, bad = crypto.check_psk_handshake(c, PSK), crypto.check_psk_handshake(c, WRONG)
+    # one verdict per M2, so the all() checks below cannot pass on an empty list
+    assert len(good) == len(bad) == c.key_labels().count("M2") >= 2
+    assert all(ok is False for *_, ok in good)
+    assert all(ok is True for *_, ok in bad)
 
 
 @pytest.mark.parametrize("name,status", [("wpa3_sae", 0), ("wpa3_sae_h2e", 126)])

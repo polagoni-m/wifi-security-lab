@@ -117,6 +117,8 @@ def test_sae_commit_confirm(name, caps):
 def test_wpa3_beacon_requires_pmf(name, caps):
     for cap in caps[name]:
         assert cap.beacon_rsn is not None and cap.beacon_rsn.mfpr and cap.beacon_rsn.mfpc
+        want = "802.1X-SHA256" if BY_NAME[name].mode == "eap" else "SAE"
+        assert cap.beacon_rsn.akms == [want], cap.beacon_rsn.akms
 
 
 # --------------------------------------------------------- EAP-TLS
@@ -159,8 +161,11 @@ def test_wrong_psk(name, caps, runs):
         assert len(m1_rc) >= 2 and all(b > a for a, b in zip(m1_rc, m1_rc[1:])), m1_rc
         # the M2 MICs fail under the AP's passphrase but verify under the
         # passphrase the STA was (mis)configured with
-        assert all(ok is False for _, _, ok in crypto.check_psk_handshake(cap, PSK))
-        assert all(ok is True for _, _, ok in crypto.check_psk_handshake(cap, WRONG))
+        good, bad = crypto.check_psk_handshake(cap, PSK), crypto.check_psk_handshake(cap, WRONG)
+        # one verdict per M2, so the all() checks cannot pass on an empty list
+        assert len(good) == len(bad) == labels.count("M2") >= 1
+        assert all(ok is False for _, _, ok in good)
+        assert all(ok is True for _, _, ok in bad)
         assert any(f.addr2 == cap.ap and f.reason is not None for f in cap.deauths)
         assert any("AP-STA-POSSIBLE-PSK-MISMATCH" in e for e in r.ap_events)
         assert r.outcome == "wrong_key"
@@ -176,6 +181,7 @@ def test_wrong_sae_password(name, caps, runs):
         assert not [f for f in cap.assoc if f.name == "assoc_req"]
         assert not cap.keys
         assert any("SAE: Confirm mismatch" in e for e in r.ap_events)
+        assert r.outcome == "auth_reject", r.outcome
 
 
 TLS_REASON = {
@@ -208,6 +214,9 @@ def test_radius_down(name, caps, runs):
         assert not cap.keys
         assert any("Resending RADIUS message" in e for e in r.ap_events)
         assert any("Connection refused" in e for e in r.ap_events)
+        # no supplicant terminal event: the attempt is still pending when
+        # the observation window closes (see README, Limitations)
+        assert r.outcome == "timeout", r.outcome
 
 
 @pytest.mark.parametrize("name", _only(REJECT, "pmf_required_sta_no_pmf"))
