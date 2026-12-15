@@ -1,0 +1,734 @@
+{
+  "cases": {
+    "pmf_required_sta_no_pmf": {
+      "connected": 0,
+      "eap_sequence": [],
+      "eapol_key_sequence": [],
+      "evidence": [
+        "skip RSN IE - no mgmt frame protection enabled but AP requires it"
+      ],
+      "frame_counts_median": {
+        "assoc_req": 0,
+        "assoc_resp": 0,
+        "auth": 0,
+        "beacon": 69,
+        "data_protected": 0,
+        "deauth": 2,
+        "eap": 0,
+        "eapol_key": 0,
+        "probe_req": 22,
+        "probe_resp": 2,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 97
+      },
+      "m1_sent_median": 0,
+      "outcomes": [
+        "pmf_bss_skipped"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": null,
+        "eap_ms": null,
+        "fourway_ms": null,
+        "reject_ms": null,
+        "sae_ms": null,
+        "wall_connect_s": null
+      }
+    },
+    "psk_wrong": {
+      "connected": 0,
+      "eap_sequence": [],
+      "eapol_key_sequence": [
+        "M1",
+        "M2",
+        "M1",
+        "M2",
+        "M1",
+        "M2",
+        "M1",
+        "M2"
+      ],
+      "evidence": [
+        "AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:01:00",
+        "WPA: 4-Way Handshake failed - pre-shared key may be incorrect"
+      ],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 84,
+        "data_protected": 0,
+        "deauth": 3,
+        "eap": 0,
+        "eapol_key": 8,
+        "probe_req": 38,
+        "probe_resp": 4,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 158
+      },
+      "m1_sent_median": 4,
+      "outcomes": [
+        "wrong_key"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": null,
+        "eap_ms": null,
+        "fourway_ms": null,
+        "reject_ms": {
+          "max": 6176.302,
+          "median": 4048.313,
+          "min": 4040.265,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": null
+      }
+    },
+    "radius_down": {
+      "connected": 0,
+      "eap_sequence": [
+        "Request/Identity",
+        "Response/Identity"
+      ],
+      "eapol_key_sequence": [],
+      "evidence": [
+        "recvmsg[RADIUS]: Connection refused",
+        "RADIUS: Resending RADIUS message (id=0)"
+      ],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 202,
+        "data_protected": 0,
+        "deauth": 3,
+        "eap": 2,
+        "eapol_key": 0,
+        "probe_req": 22,
+        "probe_resp": 2,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 244
+      },
+      "m1_sent_median": 0,
+      "outcomes": [
+        "timeout"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": null,
+        "eap_ms": null,
+        "fourway_ms": null,
+        "reject_ms": null,
+        "sae_ms": null,
+        "wall_connect_s": null
+      }
+    },
+    "sae_wrong": {
+      "connected": 0,
+      "eap_sequence": [],
+      "eapol_key_sequence": [],
+      "evidence": [
+        "SAE: Confirm mismatch",
+        "CTRL-EVENT-AUTH-REJECT 02:00:00:00:00:00 auth_type=3 auth_transaction=2 status_code=1"
+      ],
+      "frame_counts_median": {
+        "assoc_req": 0,
+        "assoc_resp": 0,
+        "auth": 0,
+        "beacon": 45,
+        "data_protected": 0,
+        "deauth": 2,
+        "eap": 0,
+        "eapol_key": 0,
+        "probe_req": 36,
+        "probe_resp": 4,
+        "sae_commit": 2,
+        "sae_confirm": 2,
+        "total": 99
+      },
+      "m1_sent_median": 0,
+      "outcomes": [
+        "auth_reject"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": null,
+        "eap_ms": null,
+        "fourway_ms": null,
+        "reject_ms": {
+          "max": 3.322,
+          "median": 2.703,
+          "min": 2.267,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": null
+      }
+    },
+    "tls_expired": {
+      "connected": 0,
+      "eap_sequence": [
+        "Request/Identity",
+        "Response/Identity",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Failure"
+      ],
+      "eapol_key_sequence": [],
+      "evidence": [
+        "OpenSSL says error 10 : certificate has expired",
+        "send TLS 1.2 Alert, fatal certificate_expired"
+      ],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 45,
+        "data_protected": 0,
+        "deauth": 3,
+        "eap": 9,
+        "eapol_key": 0,
+        "probe_req": 36,
+        "probe_resp": 4,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 118
+      },
+      "m1_sent_median": 0,
+      "outcomes": [
+        "eap_failure"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": null,
+        "eap_ms": null,
+        "fourway_ms": null,
+        "reject_ms": {
+          "max": 80.973,
+          "median": 71.67,
+          "min": 39.674,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": null
+      }
+    },
+    "tls_revoked": {
+      "connected": 0,
+      "eap_sequence": [
+        "Request/Identity",
+        "Response/Identity",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Failure"
+      ],
+      "eapol_key_sequence": [],
+      "evidence": [
+        "OpenSSL says error 23 : certificate revoked",
+        "send TLS 1.2 Alert, fatal certificate_revoked"
+      ],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 45,
+        "data_protected": 0,
+        "deauth": 3,
+        "eap": 9,
+        "eapol_key": 0,
+        "probe_req": 36,
+        "probe_resp": 4,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 119
+      },
+      "m1_sent_median": 0,
+      "outcomes": [
+        "eap_failure"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": null,
+        "eap_ms": null,
+        "fourway_ms": null,
+        "reject_ms": {
+          "max": 66.745,
+          "median": 43.974,
+          "min": 36.928,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": null
+      }
+    },
+    "tls_wrong_ca": {
+      "connected": 0,
+      "eap_sequence": [
+        "Request/Identity",
+        "Response/Identity",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Failure"
+      ],
+      "eapol_key_sequence": [],
+      "evidence": [
+        "OpenSSL says error 20 : unable to get local issuer certificate",
+        "send TLS 1.2 Alert, fatal unknown_ca"
+      ],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 45,
+        "data_protected": 0,
+        "deauth": 3,
+        "eap": 9,
+        "eapol_key": 0,
+        "probe_req": 36,
+        "probe_resp": 4,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 119
+      },
+      "m1_sent_median": 0,
+      "outcomes": [
+        "eap_failure"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": null,
+        "eap_ms": null,
+        "fourway_ms": null,
+        "reject_ms": {
+          "max": 64.07,
+          "median": 55.695,
+          "min": 44.589,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": null
+      }
+    },
+    "wpa2_ent_tls": {
+      "connected": 5,
+      "eap_sequence": [
+        "Request/Identity",
+        "Response/Identity",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Success"
+      ],
+      "eapol_key_sequence": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "evidence": [],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 51,
+        "data_protected": 6,
+        "deauth": 3,
+        "eap": 11,
+        "eapol_key": 4,
+        "probe_req": 22,
+        "probe_resp": 2,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 128
+      },
+      "m1_sent_median": 1,
+      "outcomes": [
+        "connected"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": {
+          "max": 56.207,
+          "median": 49.278,
+          "min": 43.72,
+          "n": 5
+        },
+        "eap_ms": {
+          "max": 11.441,
+          "median": 8.779,
+          "min": 7.89,
+          "n": 5
+        },
+        "fourway_ms": {
+          "max": 0.844,
+          "median": 0.745,
+          "min": 0.632,
+          "n": 5
+        },
+        "reject_ms": {
+          "max": 3425.632,
+          "median": 1286.989,
+          "min": 1275.254,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": {
+          "max": 3.975,
+          "median": 3.971,
+          "min": 3.924,
+          "n": 5
+        }
+      }
+    },
+    "wpa2_psk": {
+      "connected": 5,
+      "eap_sequence": [],
+      "eapol_key_sequence": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "evidence": [],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 50,
+        "data_protected": 6,
+        "deauth": 3,
+        "eap": 0,
+        "eapol_key": 4,
+        "probe_req": 22,
+        "probe_resp": 2,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 105
+      },
+      "m1_sent_median": 1,
+      "outcomes": [
+        "connected"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": {
+          "max": 28.281,
+          "median": 24.776,
+          "min": 19.791,
+          "n": 5
+        },
+        "eap_ms": null,
+        "fourway_ms": {
+          "max": 0.992,
+          "median": 0.708,
+          "min": 0.634,
+          "n": 5
+        },
+        "reject_ms": {
+          "max": 1280.049,
+          "median": 1236.295,
+          "min": 1228.061,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": {
+          "max": 3.924,
+          "median": 3.923,
+          "min": 3.923,
+          "n": 5
+        }
+      }
+    },
+    "wpa3_ent_tls": {
+      "connected": 5,
+      "eap_sequence": [
+        "Request/Identity",
+        "Response/Identity",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Request/TLS",
+        "Response/TLS",
+        "Success"
+      ],
+      "eapol_key_sequence": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "evidence": [],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 2,
+        "beacon": 50,
+        "data_protected": 7,
+        "deauth": 3,
+        "eap": 11,
+        "eapol_key": 4,
+        "probe_req": 22,
+        "probe_resp": 2,
+        "sae_commit": 0,
+        "sae_confirm": 0,
+        "total": 128
+      },
+      "m1_sent_median": 1,
+      "outcomes": [
+        "connected"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": {
+          "max": 64.29,
+          "median": 51.051,
+          "min": 47.466,
+          "n": 5
+        },
+        "eap_ms": {
+          "max": 10.725,
+          "median": 10.043,
+          "min": 8.755,
+          "n": 5
+        },
+        "fourway_ms": {
+          "max": 2.359,
+          "median": 1.376,
+          "min": 1.18,
+          "n": 5
+        },
+        "reject_ms": {
+          "max": 1323.994,
+          "median": 1278.541,
+          "min": 1239.732,
+          "n": 5
+        },
+        "sae_ms": null,
+        "wall_connect_s": {
+          "max": 6.055,
+          "median": 3.977,
+          "min": 3.975,
+          "n": 5
+        }
+      }
+    },
+    "wpa3_sae": {
+      "connected": 5,
+      "eap_sequence": [],
+      "eapol_key_sequence": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "evidence": [],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 0,
+        "beacon": 50,
+        "data_protected": 6,
+        "deauth": 3,
+        "eap": 0,
+        "eapol_key": 4,
+        "probe_req": 22,
+        "probe_resp": 2,
+        "sae_commit": 2,
+        "sae_confirm": 2,
+        "total": 109
+      },
+      "m1_sent_median": 1,
+      "outcomes": [
+        "connected"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": {
+          "max": 51.254,
+          "median": 50.931,
+          "min": 30.55,
+          "n": 5
+        },
+        "eap_ms": null,
+        "fourway_ms": {
+          "max": 1.056,
+          "median": 0.786,
+          "min": 0.699,
+          "n": 5
+        },
+        "reject_ms": {
+          "max": 3457.37,
+          "median": 1238.172,
+          "min": 1234.524,
+          "n": 5
+        },
+        "sae_ms": {
+          "max": 2.842,
+          "median": 2.609,
+          "min": 2.469,
+          "n": 5
+        },
+        "wall_connect_s": {
+          "max": 3.973,
+          "median": 3.924,
+          "min": 3.923,
+          "n": 5
+        }
+      }
+    },
+    "wpa3_sae_h2e": {
+      "connected": 5,
+      "eap_sequence": [],
+      "eapol_key_sequence": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "evidence": [],
+      "frame_counts_median": {
+        "assoc_req": 1,
+        "assoc_resp": 1,
+        "auth": 0,
+        "beacon": 50,
+        "data_protected": 6,
+        "deauth": 3,
+        "eap": 0,
+        "eapol_key": 4,
+        "probe_req": 22,
+        "probe_resp": 2,
+        "sae_commit": 2,
+        "sae_confirm": 2,
+        "total": 110
+      },
+      "m1_sent_median": 1,
+      "outcomes": [
+        "connected"
+      ],
+      "runs": 5,
+      "timings": {
+        "auth_to_m4_ms": {
+          "max": 62.888,
+          "median": 44.534,
+          "min": 27.252,
+          "n": 5
+        },
+        "eap_ms": null,
+        "fourway_ms": {
+          "max": 1.027,
+          "median": 0.877,
+          "min": 0.778,
+          "n": 5
+        },
+        "reject_ms": {
+          "max": 3374.613,
+          "median": 1234.382,
+          "min": 1178.72,
+          "n": 5
+        },
+        "sae_ms": {
+          "max": 1.702,
+          "median": 1.483,
+          "min": 1.253,
+          "n": 5
+        },
+        "wall_connect_s": {
+          "max": 3.976,
+          "median": 3.926,
+          "min": 3.925,
+          "n": 5
+        }
+      }
+    }
+  },
+  "environment": {
+    "date_utc": "2026-12-15T09:46:54Z",
+    "freeradius": "radiusd: FreeRADIUS Version 3.2.5",
+    "hostapd": "hostapd v2.10",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python": "3.12.3",
+    "radios": "mac80211_hwsim (2 radios used + hwsim0 monitor)",
+    "wpa_supplicant": "wpa_supplicant v2.10"
+  },
+  "tests": {
+    "test_eaptls_rejected[tls_expired]": "passed",
+    "test_eaptls_rejected[tls_revoked]": "passed",
+    "test_eaptls_rejected[tls_wrong_ca]": "passed",
+    "test_eaptls_success_then_fourway[wpa2_ent_tls]": "passed",
+    "test_eaptls_success_then_fourway[wpa3_ent_tls]": "passed",
+    "test_fourway_message_order[wpa2_ent_tls]": "passed",
+    "test_fourway_message_order[wpa2_psk]": "passed",
+    "test_fourway_message_order[wpa3_ent_tls]": "passed",
+    "test_fourway_message_order[wpa3_sae]": "passed",
+    "test_fourway_message_order[wpa3_sae_h2e]": "passed",
+    "test_fourway_mic_present[wpa2_ent_tls]": "passed",
+    "test_fourway_mic_present[wpa2_psk]": "passed",
+    "test_fourway_mic_present[wpa3_ent_tls]": "passed",
+    "test_fourway_mic_present[wpa3_sae]": "passed",
+    "test_fourway_mic_present[wpa3_sae_h2e]": "passed",
+    "test_no_completed_fourway_on_failure[pmf_required_sta_no_pmf]": "passed",
+    "test_no_completed_fourway_on_failure[psk_wrong]": "passed",
+    "test_no_completed_fourway_on_failure[radius_down]": "passed",
+    "test_no_completed_fourway_on_failure[sae_wrong]": "passed",
+    "test_no_completed_fourway_on_failure[tls_expired]": "passed",
+    "test_no_completed_fourway_on_failure[tls_revoked]": "passed",
+    "test_no_completed_fourway_on_failure[tls_wrong_ca]": "passed",
+    "test_nonces_fresh[wpa2_ent_tls]": "passed",
+    "test_nonces_fresh[wpa2_psk]": "passed",
+    "test_nonces_fresh[wpa3_ent_tls]": "passed",
+    "test_nonces_fresh[wpa3_sae]": "passed",
+    "test_nonces_fresh[wpa3_sae_h2e]": "passed",
+    "test_outcome_matches_expectation[pmf_required_sta_no_pmf]": "passed",
+    "test_outcome_matches_expectation[psk_wrong]": "passed",
+    "test_outcome_matches_expectation[radius_down]": "passed",
+    "test_outcome_matches_expectation[sae_wrong]": "passed",
+    "test_outcome_matches_expectation[tls_expired]": "passed",
+    "test_outcome_matches_expectation[tls_revoked]": "passed",
+    "test_outcome_matches_expectation[tls_wrong_ca]": "passed",
+    "test_outcome_matches_expectation[wpa2_ent_tls]": "passed",
+    "test_outcome_matches_expectation[wpa2_psk]": "passed",
+    "test_outcome_matches_expectation[wpa3_ent_tls]": "passed",
+    "test_outcome_matches_expectation[wpa3_sae]": "passed",
+    "test_outcome_matches_expectation[wpa3_sae_h2e]": "passed",
+    "test_pmf_required_sta_without_pmf[pmf_required_sta_no_pmf]": "passed",
+    "test_psk_mics_verify_offline[wpa2_psk]": "passed",
+    "test_radius_down[radius_down]": "passed",
+    "test_replay_counter_monotonic[wpa2_ent_tls]": "passed",
+    "test_replay_counter_monotonic[wpa2_psk]": "passed",
+    "test_replay_counter_monotonic[wpa3_ent_tls]": "passed",
+    "test_replay_counter_monotonic[wpa3_sae]": "passed",
+    "test_replay_counter_monotonic[wpa3_sae_h2e]": "passed",
+    "test_sae_commit_confirm[wpa3_sae]": "passed",
+    "test_sae_commit_confirm[wpa3_sae_h2e]": "passed",
+    "test_wpa3_beacon_requires_pmf[wpa3_ent_tls]": "passed",
+    "test_wpa3_beacon_requires_pmf[wpa3_sae]": "passed",
+    "test_wpa3_beacon_requires_pmf[wpa3_sae_h2e]": "passed",
+    "test_wpa3_enterprise_uses_sha256_akm[wpa3_ent_tls]": "passed",
+    "test_wrong_psk[psk_wrong]": "passed",
+    "test_wrong_sae_password[sae_wrong]": "passed"
+  }
+}
