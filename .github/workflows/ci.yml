@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  parser-unit-tests:
+    # hwsim scenarios need a kernel module and root; CI runs the parser,
+    # crypto and fixture tests only.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "pytest>=7"
+      - run: python -m pytest tests/unit -q
+      - name: no key material in tree
+        run: |
+          ! git ls-files | grep -E '\.(pem|key|crt|csr|crl|p12|pfx)$'
+          ! git grep -l -E 'BEGIN (EC |RSA |ENCRYPTED )?PRIVATE KEY|BEGIN CERTIFICATE' -- . ':!.github/workflows/ci.yml'
