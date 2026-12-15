@@ -118,6 +118,19 @@ class Capture:
         t["auth_to_m4_ms"] = ms(first_auth.ts if first_auth else None, m4.ts if m4 else None)
         return t
 
+    def reject_ms(self) -> Optional[float]:
+        """First Auth/SAE-commit -> first frame that ends the attempt:
+        EAP-Failure, a non-zero-status SAE frame from the AP, or a deauth
+        from the AP.  None if no such frame follows."""
+        if not self.auths:
+            return None
+        t0 = self.auths[0].ts
+        ends = [e.ts for e in self.eaps if e.eap and e.eap.code == 4]
+        ends += [s.ts for s in self.saes if s.sae.status not in (0, 126) and s.frame.addr2 == self.ap]
+        ends += [f.ts for f in self.deauths if f.addr2 == self.ap and f.ts > t0]
+        ends = [t for t in ends if t >= t0]
+        return round((min(ends) - t0) * 1000.0, 3) if ends else None
+
     def sae_exchange_ok(self) -> bool:
         return self._sae_ms() is not None
 
