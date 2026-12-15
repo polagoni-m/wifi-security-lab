@@ -30,7 +30,9 @@ def summarize_case(runs) -> Dict:
     caps = [analyze.load(r.pcap) for r in runs]
     timings = {k: _stats([c.timings_ms()[k] for c in caps]) for k in TIMING_KEYS}
     timings["wall_connect_s"] = _stats([r.wall_connect_s for r in runs])
-    timings["reject_ms"] = _stats([c.reject_ms() for c in caps])
+    # a run that ended on the observation timeout only shows the teardown
+    # deauth, which is not a rejection by the network
+    timings["reject_ms"] = _stats([c.reject_ms() for c, r in zip(caps, runs) if r.outcome != "timeout"])
     r0 = runs[0] if runs else None
     evidence = []
     if r0 is not None:
@@ -130,3 +132,26 @@ def write(outdir: Path, summary: Dict, tests: Dict[str, str], env: Dict) -> None
 
     lines = ["| item | value |", "|---|---|"] + [f"| {k} | {v} |" for k, v in env.items()]
     (outdir / "environment.md").write_text("\n".join(lines) + "\n")
+
+
+def regenerate(repo: Path) -> None:
+    """Rebuild results/ from the saved per-run result.json + pcaps of the
+    last lab session (run/lab/), keeping the recorded pytest outcomes."""
+    from .cases import CASES
+    from .lab import RunResult, _tool, radius_env
+    base = repo / "run" / "lab"
+    old = json.loads((repo / "results" / "summary.json").read_text())
+    runs = {}
+    for c in CASES:
+        d = base / c.name
+        if d.is_dir():
+            runs[c.name] = [RunResult(**json.loads((x / "result.json").read_text()))
+                            for x in sorted(d.iterdir()) if (x / "result.json").exists()]
+    summary = {n: summarize_case(r) for n, r in runs.items()}
+    env = old["environment"]
+    env["freeradius"] = _tool_version([_tool("freeradius"), "-v"], radius_env()).split(",")[0]
+    write(repo / "results", summary, old["tests"], env)
+
+
+if __name__ == "__main__":
+    regenerate(Path(__file__).resolve().parent.parent)
