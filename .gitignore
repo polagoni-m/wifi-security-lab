@@ -1,0 +1,19 @@
+# local tool prefix (unpacked Ubuntu packages)
+.toolchain/
+# per-run working dirs: configs, logs, raw pcaps, throwaway PKI
+run/
+results/pcaps/
+# never commit key material or certificates, even test ones
+*.pem
+*.key
+*.crt
+*.csr
+*.crl
+*.p12
+*.pfx
+*.srl
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
