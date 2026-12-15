@@ -74,4 +74,4 @@ def pytest_sessionfinish(session, exitstatus):
     order = [c.name for c in CASES if c.name in _RUNS]
     summary = {n: report.summarize_case(_RUNS[n]) for n in order}
     report.write(lab.REPO / "results", summary, dict(sorted(_TESTS.items())),
-                 report.environment(lab._tool))
+                 report.environment(lab._tool, lab.radius_env()))

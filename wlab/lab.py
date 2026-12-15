@@ -44,6 +44,12 @@ def _tool(name: str) -> str:
     return p
 
 
+def radius_env() -> Dict[str, str]:
+    env = dict(os.environ)
+    env["LD_LIBRARY_PATH"] = f"{TC}/usr/lib/x86_64-linux-gnu:{TC}/usr/lib/freeradius"
+    return env
+
+
 def sudo(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["sudo", "-n", *args], check=check, capture_output=True, text=True)
 
@@ -297,8 +303,7 @@ server default {{
             self._reset_ifaces()
             if c.mode == "eap" and c.radius == "up":
                 d = self._write_radius()
-                env = dict(os.environ)
-                env["LD_LIBRARY_PATH"] = f"{TC}/usr/lib/x86_64-linux-gnu:{TC}/usr/lib/freeradius"
+                env = radius_env()
                 self._spawn([_tool("freeradius"), "-f", "-d", str(d), "-D",
                              f"{TC}/usr/share/freeradius", "-l", str(self.dir / "radius.out"), "-xx"],
                             self.dir / "radius.stdout", root=False, env=env)
