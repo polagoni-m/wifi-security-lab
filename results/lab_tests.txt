@@ -61,4 +61,4 @@ tests/lab/test_handshakes.py::test_eaptls_rejected[tls_wrong_ca] PASSED  [ 96%]
 tests/lab/test_handshakes.py::test_radius_down[radius_down] PASSED       [ 98%]
 tests/lab/test_handshakes.py::test_pmf_required_sta_without_pmf[pmf_required_sta_no_pmf] PASSED [100%]
 
-======================== 55 passed in 444.00s (0:07:23) ========================
+======================== 55 passed in 436.83s (0:07:16) ========================

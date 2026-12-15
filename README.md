@@ -45,7 +45,7 @@ It covers:
 | radios | `mac80211_hwsim` | the first two hwsim `wlan*` interfaces; `hwsim0` is the monitor |
 | AP / STA | `hostapd` 2.10, `wpa_supplicant` 2.10 | config written per run by `wlab/lab.py` |
 | AAA | FreeRADIUS 3.2.5 | minimal generated `radiusd.conf`: one client, the `eap` module with TLS only, `check_crl = yes`, TLS 1.2 |
-| PKI | `scripts/gen_certs.sh` | fresh ECDSA P-256 CA, server and client certs on every run into `run/pki/` (gitignored) |
+| PKI | `scripts/gen_certs.sh` | fresh ECDSA P-256 CA, server and client certs on every `run_lab.sh` invocation, into `run/pki/` (gitignored) |
 | capture | `tcpdump --immediate-mode -U` on `hwsim0` | one pcap per scenario run |
 | parser | `wlab/` (pure Python, stdlib only) | pcap, radiotap, 802.11 MAC + RSN IE, LLC/SNAP, EAPOL, EAPOL-Key, EAP, SAE |
 | tests | `tests/unit` (no root), `tests/lab` (hwsim + sudo) | |
@@ -61,7 +61,9 @@ built in.
 The user-space tools are **not installed system-wide**. `scripts/fetch_tools.sh` downloads
 the Ubuntu 24.04 packages (`apt-get download`) and unpacks them into `.toolchain/` with
 `dpkg-deb -x`. This means no dpkg state, no systemd units and no running `freeradius.service`.
-The only system-level change the lab makes is loading the hwsim kernel module.
+The only system-level change the lab makes is loading the hwsim kernel module; it also brings
+the hwsim `wlan*` interfaces up and down. It never touches other network interfaces or the
+system `wpa_supplicant` service (the lab starts its own instance, without a control socket).
 
 ## How each mode works (and what is asserted)
 
@@ -73,7 +75,8 @@ sides hold the PMK and installs the TK. The tests check:
 * M3 has Install and wrapped key data
 * the STA echoes replay counters (M2=M1, M4=M3), and the AP's counters strictly increase
 * fresh non-zero nonces that are never reused across runs
-* the MICs **verify offline** under a PTK re-derived from the passphrase (`wlab/crypto.py`)
+* the MICs **verify offline** under a PTK re-derived from the passphrase (`wlab/crypto.py`);
+  for the wrong-PSK case there must be one MIC verdict per M2, so the check cannot pass empty
 
 **WPA3-SAE.** The Dragonfly PAKE on group 19 (P-256) gives forward secrecy and no offline
 dictionary attack. The tests check:
@@ -81,7 +84,7 @@ dictionary attack. The tests check:
   confirms (send-confirm and a 32-byte confirm), one of each from each side, all before
   Association Request
 * status 0 for hunting-and-pecking and status 126 for hash-to-element
-* the beacon RSN IE has AKM 8 and MFPC = MFPR = 1
+* the beacon RSN IE has AKM 8 (SAE) and MFPC = MFPR = 1
 
 **802.1X / EAP-TLS.** hostapd relays EAP between the STA and FreeRADIUS. A mutual TLS 1.2
 handshake runs inside EAP-TLS (fragmented, with empty acks). On success, RADIUS returns the
@@ -134,14 +137,15 @@ Median (min-max) over runs, from hwsim0 capture timestamps; ms unless noted.
 
 | case | SAE commit->confirm | EAP start->Success | 4-way M1->M4 | first Auth->M4 | wall: supplicant start->CONNECTED (s) |
 |---|---|---|---|---|---|
-| `wpa2_psk` | - | - | 0.708 (0.634-0.992) | 24.776 (19.791-28.281) | 3.923 (3.923-3.924) |
-| `wpa3_sae` | 2.609 (2.469-2.842) | - | 0.786 (0.699-1.056) | 50.931 (30.550-51.254) | 3.924 (3.923-3.973) |
-| `wpa3_sae_h2e` | 1.483 (1.253-1.702) | - | 0.877 (0.778-1.027) | 44.534 (27.252-62.888) | 3.926 (3.925-3.976) |
-| `wpa2_ent_tls` | - | 8.779 (7.890-11.441) | 0.745 (0.632-0.844) | 49.278 (43.720-56.207) | 3.971 (3.924-3.975) |
-| `wpa3_ent_tls` | - | 10.043 (8.755-10.725) | 1.376 (1.180-2.359) | 51.051 (47.466-64.290) | 3.977 (3.975-6.055) |
+| `wpa2_psk` | - | - | 1.280 (0.782-15.494) | 44.261 (40.699-56.420) | 4.126 (4.069-4.294) |
+| `wpa3_sae` | 3.780 (2.847-16.785) | - | 1.021 (0.844-3.612) | 65.834 (50.993-132.202) | 4.029 (3.978-4.142) |
+| `wpa3_sae_h2e` | 2.854 (1.838-31.489) | - | 1.140 (0.925-4.435) | 77.637 (49.656-108.028) | 4.052 (3.968-4.210) |
+| `wpa2_ent_tls` | - | 13.800 (11.943-44.450) | 0.823 (0.660-1.737) | 62.211 (60.343-170.198) | 4.016 (3.969-4.126) |
+| `wpa3_ent_tls` | - | 19.187 (9.142-49.274) | 2.867 (1.221-7.552) | 87.219 (69.949-139.674) | 4.067 (4.028-4.160) |
 
 The timings come from hwsim0 capture timestamps on a simulated medium, so they measure host
-CPU and daemon scheduling, not airtime. The wall-clock connect time (about 3.9 s) is
+CPU and daemon scheduling, not airtime, and they move with host load (the max column shows
+outliers from other work on the same machine). The wall-clock connect time (about 4 s) is
 dominated by wpa_supplicant's initial scan, not by the handshakes.
 
 ### Rejection cases (`results/failures.md`)
@@ -150,15 +154,15 @@ Rejection cases: what the capture and logs show (evidence from run 0).
 
 | case | observed outcome | first Auth -> rejecting frame (ms) | M1 sent | EAP frames | EAPOL-Key | evidence |
 |---|---|---|---|---|---|---|
-| `psk_wrong` | wrong_key | 4048.313 (4040.265-6176.302) | 4 | 0 | 8 | `AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:01:00`<br>`WPA: 4-Way Handshake failed - pre-shared key may be incorrect` |
-| `sae_wrong` | auth_reject | 2.703 (2.267-3.322) | 0 | 0 | 0 | `SAE: Confirm mismatch`<br>`CTRL-EVENT-AUTH-REJECT 02:00:00:00:00:00 auth_type=3 auth_transaction=2 status_code=1` |
-| `tls_expired` | eap_failure | 71.670 (39.674-80.973) | 0 | 9 | 0 | `OpenSSL says error 10 : certificate has expired`<br>`send TLS 1.2 Alert, fatal certificate_expired` |
-| `tls_revoked` | eap_failure | 43.974 (36.928-66.745) | 0 | 9 | 0 | `OpenSSL says error 23 : certificate revoked`<br>`send TLS 1.2 Alert, fatal certificate_revoked` |
-| `tls_wrong_ca` | eap_failure | 55.695 (44.589-64.070) | 0 | 9 | 0 | `OpenSSL says error 20 : unable to get local issuer certificate`<br>`send TLS 1.2 Alert, fatal unknown_ca` |
+| `psk_wrong` | wrong_key | 4049.625 (4041.313-4054.916) | 4 | 0 | 8 | `AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:01:00`<br>`WPA: 4-Way Handshake failed - pre-shared key may be incorrect` |
+| `sae_wrong` | auth_reject | 2.741 (2.552-3.386) | 0 | 0 | 0 | `SAE: Confirm mismatch`<br>`CTRL-EVENT-AUTH-REJECT 02:00:00:00:00:00 auth_type=3 auth_transaction=2 status_code=1` |
+| `tls_expired` | eap_failure | 43.358 (35.472-53.641) | 0 | 9 | 0 | `OpenSSL says error 10 : certificate has expired`<br>`send TLS 1.2 Alert, fatal certificate_expired` |
+| `tls_revoked` | eap_failure | 46.248 (35.743-51.994) | 0 | 9 | 0 | `OpenSSL says error 23 : certificate revoked`<br>`send TLS 1.2 Alert, fatal certificate_revoked` |
+| `tls_wrong_ca` | eap_failure | 47.765 (38.282-50.549) | 0 | 9 | 0 | `OpenSSL says error 20 : unable to get local issuer certificate`<br>`send TLS 1.2 Alert, fatal unknown_ca` |
 | `radius_down` | timeout | - | 0 | 2 | 0 | `recvmsg[RADIUS]: Connection refused`<br>`RADIUS: Resending RADIUS message (id=0)` |
 | `pmf_required_sta_no_pmf` | pmf_bss_skipped | - | 0 | 0 | 0 | `skip RSN IE - no mgmt frame protection enabled but AP requires it` |
 
-`radius_down` has no rejecting frame: the network never answers, and the run ends on the 20 s observation window. hostapd's RADIUS retransmits (3 s, then 6 s backoff) are visible in `run/lab/radius_down/*/hostapd.log`.
+`radius_down` has no rejecting frame: the network never answers, and the run ends on the 20 s observation window. hostapd's RADIUS retransmits (after 3 s, then 6 s; the next one is scheduled 12 s later, after the window closes) are visible in `run/lab/radius_down/*/hostapd.log`. The supplicant reports no terminal event, and the test asserts that the outcome is this timeout and not another failure.
 
 ### Frame counts (`results/frame_counts.md`)
 
@@ -166,14 +170,14 @@ Median frame counts per run (hwsim0, retries de-duplicated).
 
 | case | beacon | probe_req | probe_resp | auth | sae_commit | sae_confirm | assoc_req | assoc_resp | eap | eapol_key | deauth | data_protected | total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `wpa2_psk` | 50 | 22 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 4 | 3 | 6 | 105 |
-| `wpa3_sae` | 50 | 22 | 2 | 0 | 2 | 2 | 1 | 1 | 0 | 4 | 3 | 6 | 109 |
-| `wpa3_sae_h2e` | 50 | 22 | 2 | 0 | 2 | 2 | 1 | 1 | 0 | 4 | 3 | 6 | 110 |
-| `wpa2_ent_tls` | 51 | 22 | 2 | 2 | 0 | 0 | 1 | 1 | 11 | 4 | 3 | 6 | 128 |
-| `wpa3_ent_tls` | 50 | 22 | 2 | 2 | 0 | 0 | 1 | 1 | 11 | 4 | 3 | 7 | 128 |
-| `psk_wrong` | 84 | 38 | 4 | 2 | 0 | 0 | 1 | 1 | 0 | 8 | 3 | 0 | 158 |
-| `sae_wrong` | 45 | 36 | 4 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 99 |
-| `tls_expired` | 45 | 36 | 4 | 2 | 0 | 0 | 1 | 1 | 9 | 0 | 3 | 0 | 118 |
+| `wpa2_psk` | 55 | 22 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 4 | 3 | 7 | 112 |
+| `wpa3_sae` | 53 | 22 | 2 | 0 | 2 | 2 | 1 | 1 | 0 | 4 | 3 | 6 | 112 |
+| `wpa3_sae_h2e` | 53 | 22 | 2 | 0 | 2 | 2 | 1 | 1 | 0 | 4 | 3 | 6 | 114 |
+| `wpa2_ent_tls` | 53 | 22 | 2 | 2 | 0 | 0 | 1 | 1 | 11 | 4 | 3 | 6 | 130 |
+| `wpa3_ent_tls` | 54 | 22 | 2 | 2 | 0 | 0 | 1 | 1 | 11 | 4 | 3 | 7 | 132 |
+| `psk_wrong` | 85 | 38 | 4 | 2 | 0 | 0 | 1 | 1 | 0 | 8 | 3 | 0 | 159 |
+| `sae_wrong` | 44 | 36 | 4 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 99 |
+| `tls_expired` | 45 | 36 | 4 | 2 | 0 | 0 | 1 | 1 | 9 | 0 | 3 | 0 | 119 |
 | `tls_revoked` | 45 | 36 | 4 | 2 | 0 | 0 | 1 | 1 | 9 | 0 | 3 | 0 | 119 |
 | `tls_wrong_ca` | 45 | 36 | 4 | 2 | 0 | 0 | 1 | 1 | 9 | 0 | 3 | 0 | 119 |
 | `radius_down` | 202 | 22 | 2 | 2 | 0 | 0 | 1 | 1 | 2 | 0 | 3 | 0 | 244 |
@@ -183,15 +187,15 @@ Median frame counts per run (hwsim0, retries de-duplicated).
 
 | item | value |
 |---|---|
-| date_utc | 2026-12-15T09:46:54Z |
-| freeradius | radiusd: FreeRADIUS Version 3.2.5 |
-| hostapd | hostapd v2.10 |
+| date_utc | 2026-12-15T13:41:05Z |
 | kernel | 6.18.58.1-microsoft-standard-WSL2 |
 | python | 3.12.3 |
-| radios | mac80211_hwsim (2 radios used + hwsim0 monitor) |
+| hostapd | hostapd v2.10 |
 | wpa_supplicant | wpa_supplicant v2.10 |
+| freeradius | radiusd: FreeRADIUS Version 3.2.5 |
+| radios | mac80211_hwsim (2 radios used + hwsim0 monitor) |
 
-Tests: 50 unit tests (parser, crypto, fixtures; no root needed) and 55 hwsim
+Tests: 51 unit tests (parser, crypto, fixtures; no root needed) and 55 hwsim
 end-to-end tests.
 
 ## Reproduce
@@ -235,8 +239,10 @@ secret is random for each run.
   MLO, no WPA3-Enterprise 192-bit, no PEAP/TTLS.
 * PMF mismatch is shown from the client side only. The stock supplicant never sends the
   association, so the AP's status-31 rejection path is not exercised.
-* The MIC is verified offline only for descriptor version 2 (HMAC-SHA1). Version 3 (CMAC)
-  needs the optional `cryptography` package, and SAE's AKM-defined MIC is not re-derived.
+* Lab captures are MIC-verified offline only for WPA2-PSK (descriptor version 2, HMAC-SHA1).
+  The version 3 path (SHA-256 KDF + AES-128-CMAC) is checked by a unit test on a captured
+  WPA2-PSK-SHA256 handshake and needs the optional `cryptography` package. The 802.1X MICs
+  are not re-derived (the MSK is not exported), and neither is SAE's AKM-defined MIC.
 * `radius_down` is judged by a 20 s observation window. The test does not wait for hostapd's
   full RADIUS retry budget to run out.
 * No active attacks (deauth injection, KRACK replays, Dragonblood timing). This is a passive,
