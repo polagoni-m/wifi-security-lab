@@ -2,15 +2,17 @@
 
 Decodes the MAC header for all frame types, management bodies for
 beacon / probe response / authentication / (re)association / deauth /
-disassoc, the SSID and RSN elements, and the LLC/SNAP header of data
-frames so EAPOL (ethertype 0x888e) can be handed to wlab.eapol.
+disassoc / action, the SSID and RSN elements, and the LLC/SNAP header of
+data frames so EAPOL (ethertype 0x888e) can be handed to wlab.eapol.
+Fast BSS Transition elements and Action frame bodies are decoded further
+by wlab.ft and wlab.action.
 """
 
 from __future__ import annotations
 
 import struct
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from . import radiotap
 from .pcap import LINKTYPE_IEEE802_11, LINKTYPE_IEEE802_11_RADIOTAP, Record
@@ -58,6 +60,7 @@ class RSNInfo:
     capabilities: int
     akm_ids: List[int] = field(default_factory=list)
     group_mgmt_cipher: Optional[str] = None
+    pmkids: List[bytes] = field(default_factory=list)   # PMKID / PMKR0Name / PMKR1Name
 
     @property
     def mfpc(self) -> bool:      # management frame protection capable
@@ -92,6 +95,9 @@ class Frame:
     reason: Optional[int] = None
     ethertype: Optional[int] = None
     payload: bytes = b""         # payload after LLC/SNAP for data frames
+    category: Optional[int] = None   # Action frames (unprotected only)
+    action_code: Optional[int] = None
+    hdr: bytes = b""             # raw MAC header (CCMP AAD / nonce input)
 
     @property
     def protected(self) -> bool:
@@ -124,6 +130,21 @@ def parse_ies(buf: bytes) -> Dict[int, bytes]:
         if i + 2 + ln > len(buf):
             break
         out.setdefault(eid, buf[i + 2:i + 2 + ln])
+        i += 2 + ln
+    return out
+
+
+def parse_ie_list(buf: bytes) -> List[Tuple[int, bytes]]:
+    """All elements in order as (element ID, element bytes *including* the
+    2-byte header); needed where duplicates matter (Neighbor Report) or
+    where the raw element is an input to a MIC (FT)."""
+    out: List[Tuple[int, bytes]] = []
+    i = 0
+    while i + 2 <= len(buf):
+        eid, ln = buf[i], buf[i + 1]
+        if i + 2 + ln > len(buf):
+            break
+        out.append((eid, buf[i:i + 2 + ln]))
         i += 2 + ln
     return out
 
@@ -165,12 +186,17 @@ def parse_rsn(body: bytes) -> RSNInfo:
         (caps,) = struct.unpack_from("<H", body, off)
         off += 2
     gmgmt = None
+    pmkids: List[bytes] = []
     if off + 2 <= len(body):
         (npmkid,) = struct.unpack_from("<H", body, off)
-        off += 2 + 16 * npmkid
+        off += 2
+        for _ in range(npmkid):
+            if off + 16 <= len(body):
+                pmkids.append(body[off:off + 16])
+            off += 16
         if off + 4 <= len(body):
             gmgmt = CIPHER_NAMES.get(_suite(body[off:off + 4]), "?")
-    return RSNInfo(ver, group, pairwise, akms, caps, akm_ids, gmgmt)
+    return RSNInfo(ver, group, pairwise, akms, caps, akm_ids, gmgmt, pmkids)
 
 
 def parse_frame(raw: bytes, index: int = 0, ts: float = 0.0, has_fcs: bool = False,
@@ -209,6 +235,7 @@ def parse_frame(raw: bytes, index: int = 0, ts: float = 0.0, has_fcs: bool = Fal
         hdr += 4
     body = raw[hdr:]
     f = Frame(index, ts, ftype, subtype, flags, addr1, addr2, addr3, seq, body, freq_mhz)
+    f.hdr = raw[:hdr]
     if ftype == T_MGMT:
         f.name = MGMT_SUBTYPES.get(subtype, f"mgmt{subtype}")
         _parse_mgmt(f)
@@ -247,8 +274,18 @@ def _parse_mgmt(f: Frame) -> None:
         f.auth_alg, f.auth_seq, f.status = struct.unpack_from("<HHH", b, 0)
         if f.auth_alg == 3:
             f.name = "sae_commit" if f.auth_seq == 1 else "sae_confirm" if f.auth_seq == 2 else "auth"
+        else:
+            # open / FT authentication: elements follow the fixed fields
+            # (FT: RSNE, MDE, FTE); the SAE body is not element-encoded
+            ie_off = 6
+            if f.auth_alg == 2:
+                f.name = "ft_auth"
     elif st in (10, 12) and len(b) >= 2:        # disassoc / deauth
         f.reason = struct.unpack_from("<H", b, 0)[0]
+    elif st == 13 and len(b) >= 2:              # action (body decoded by wlab.action)
+        f.category, f.action_code = b[0], b[1]
+        from .action import action_name
+        f.name = action_name(f.category, f.action_code)
     if ie_off is not None:
         f.ies = parse_ies(b[ie_off:])
         if 0 in f.ies:
@@ -267,7 +304,13 @@ def frames_from_records(records: List[Record], linktype: int) -> List[Frame]:
         fcs = False
         freq = None
         if linktype == LINKTYPE_IEEE802_11_RADIOTAP:
-            rt = radiotap.parse(data)
+            try:
+                rt = radiotap.parse(data)
+            except radiotap.RadiotapError:
+                # hwsim0 is also a plain netdev: packets the host itself sends
+                # on it (e.g. IPv6 MLD reports right after it comes up) are
+                # captured without a radiotap header.  They are not 802.11.
+                continue
             if rt.flags & radiotap.F_BADFCS:
                 continue
             fcs = rt.has_fcs
