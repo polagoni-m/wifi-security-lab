@@ -1,0 +1,5102 @@
+{
+  "cases": {
+    "ft_disabled_target": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 5,
+      "capture_drops": 0,
+      "data_ms": {
+        "max": 29.646,
+        "median": 23.261,
+        "min": 17.822,
+        "n": 5
+      },
+      "eap_frames_median": 0,
+      "expect": "full",
+      "frames_median": 8,
+      "ft_verified": "-",
+      "initial_verified": "5/5",
+      "keys_ms": {
+        "max": 28.945,
+        "median": 21.177,
+        "min": 16.855,
+        "n": 5
+      },
+      "method": "ft_air",
+      "mode": "psk",
+      "roams_expected_kind": 5,
+      "samples": [
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 29.646,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 28.945,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 17.822,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 16.855,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 22.369,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 21.032,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 26.689,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 25.184,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 23.261,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 21.177,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        }
+      ],
+      "sessions": 5,
+      "title": "FT-PSK STA, target AP without 802.11r (WPA-PSK only)",
+      "wall_ms": {
+        "max": 2185.502,
+        "median": 89.511,
+        "min": 83.198,
+        "n": 5
+      }
+    },
+    "ft_eap_air": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 75,
+      "data_ms": {
+        "max": 44.804,
+        "median": 24.753,
+        "min": 6.185,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "ft_air",
+      "frames_median": 4.0,
+      "ft_verified": "24/24",
+      "initial_verified": "2/2",
+      "keys_ms": {
+        "max": 40.56,
+        "median": 21.913,
+        "min": 4.308,
+        "n": 24
+      },
+      "method": "ft_air",
+      "mode": "eap",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 10.532,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 7.595,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 20.093,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 16.902,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 38.413,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 36.478,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 38.357,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 36.184,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 24.449,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.293,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 30.051,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.455,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 30.607,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.312,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 40.374,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 38.118,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 44.804,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 40.56,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 20.663,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 17.401,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 38.4,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 36.202,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 26.762,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.693,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 6.185,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.308,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 25.057,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 23.307,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 20.48,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 18.742,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 26.024,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.327,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 23.02,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.428,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 22.057,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.223,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 22.21,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.375,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 14.034,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.209,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 44.068,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 35.018,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 17.739,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 16.33,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 37.718,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 36.436,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 21.81,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.52,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        }
+      ],
+      "sessions": 2,
+      "title": "FT-EAP (EAP-TLS), FT over the air",
+      "wall_ms": {
+        "max": 158.988,
+        "median": 117.362,
+        "min": 67.479,
+        "n": 24
+      }
+    },
+    "ft_eap_ds": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 16,
+      "data_ms": {
+        "max": 189.83,
+        "median": 118.934,
+        "min": 57.622,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "ft_ds",
+      "frames_median": 4.0,
+      "ft_verified": "24/24",
+      "initial_verified": "2/2",
+      "keys_ms": {
+        "max": 187.962,
+        "median": 117.151,
+        "min": 55.343,
+        "n": 24
+      },
+      "method": "ft_ds",
+      "mode": "eap",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [],
+          "data_ms": 120.019,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 117.911,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 143.435,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 141.033,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 99.651,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 97.581,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 156.086,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 153.743,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 189.83,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 187.962,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 136.301,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 134.257,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 103.01,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 101.741,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 107.207,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 105.679,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 103.312,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 99.624,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 150.307,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 148.694,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 126.384,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 124.167,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 112.825,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 110.674,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 57.622,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 55.343,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 95.387,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 93.665,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 149.384,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 147.667,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 156.739,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 155.048,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 126.894,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 125.673,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 102.421,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 100.281,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 92.442,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 91.379,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 147.811,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 145.814,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 115.983,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 113.998,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 134.183,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 132.165,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 117.85,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 116.392,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 94.217,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 92.671,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        }
+      ],
+      "sessions": 2,
+      "title": "FT-EAP (EAP-TLS), FT over the DS",
+      "wall_ms": {
+        "max": 193.135,
+        "median": 120.105,
+        "min": 57.448,
+        "n": 24
+      }
+    },
+    "ft_md_mismatch": {
+      "attempt_outcomes": [
+        "connected_other"
+      ],
+      "attempts": 5,
+      "capture_drops": 1,
+      "data_ms": null,
+      "eap_frames_median": null,
+      "expect": "fail",
+      "frames_median": null,
+      "ft_verified": "-",
+      "initial_verified": "5/5",
+      "keys_ms": null,
+      "method": "ft_air",
+      "mode": "psk",
+      "roams_expected_kind": 0,
+      "samples": [
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 19.584,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 17.92,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 22.066,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 20.982,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 13.986,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 12.655,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 44.966,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 16.883,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 34.502,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 32.955,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        }
+      ],
+      "sessions": 5,
+      "title": "FT-PSK, target AP in another mobility domain",
+      "wall_ms": null
+    },
+    "ft_psk_air": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 0,
+      "data_ms": {
+        "max": 33.627,
+        "median": 22.25,
+        "min": 5.613,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "ft_air",
+      "frames_median": 4.0,
+      "ft_verified": "24/24",
+      "initial_verified": "2/2",
+      "keys_ms": {
+        "max": 32.228,
+        "median": 20.304,
+        "min": 4.136,
+        "n": 24
+      },
+      "method": "ft_air",
+      "mode": "psk",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 9.276,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 8.053,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 13.471,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.086,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 21.287,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.149,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 13.382,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.076,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 21.631,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.212,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 13.023,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.025,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 33.263,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 32.228,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 28.983,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.177,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 25.424,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.201,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 25.657,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.181,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 33.206,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 32.046,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 29.229,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.235,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 5.613,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.136,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 33.627,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 32.171,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 28.912,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.084,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 21.404,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.299,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 22.341,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.31,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 28.963,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.123,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 30.043,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.198,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 20.985,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.136,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 22.159,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.257,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 18.134,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 16.404,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 21.75,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.135,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 33.246,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 32.138,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        }
+      ],
+      "sessions": 2,
+      "title": "FT-PSK, FT over the air",
+      "wall_ms": {
+        "max": 2253.385,
+        "median": 82.442,
+        "min": 41.707,
+        "n": 24
+      }
+    },
+    "ft_psk_btm": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 10,
+      "btm": {
+        "btm_req_to_resp_ms": {
+          "max": 0.535,
+          "median": 0.301,
+          "min": 0.242,
+          "n": 10
+        },
+        "btm_resp_to_roam_start_ms": {
+          "max": 74.903,
+          "median": 53.034,
+          "min": 34.584,
+          "n": 10
+        },
+        "btm_statuses": [
+          "accept"
+        ],
+        "nr_req_to_resp_ms": {
+          "max": 0.792,
+          "median": 0.192,
+          "min": 0.175,
+          "n": 10
+        },
+        "runs": [
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504395.642771,
+            "btm_resp": 1797504395.643165,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504395.636991,
+            "nr_resp": 1797504395.63727
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504415.673386,
+            "btm_resp": 1797504415.673685,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504415.66791,
+            "nr_resp": 1797504415.668104
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504433.126152,
+            "btm_resp": 1797504433.126664,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504433.120555,
+            "nr_resp": 1797504433.120733
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504453.532381,
+            "btm_resp": 1797504453.532683,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504453.52694,
+            "nr_resp": 1797504453.527123
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504470.785103,
+            "btm_resp": 1797504470.785345,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504470.77899,
+            "nr_resp": 1797504470.779282
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504488.991986,
+            "btm_resp": 1797504488.992521,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504488.986116,
+            "nr_resp": 1797504488.986908
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504510.289061,
+            "btm_resp": 1797504510.289362,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504510.288518,
+            "nr_resp": 1797504510.288721
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504527.756962,
+            "btm_resp": 1797504527.757237,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504527.751482,
+            "nr_resp": 1797504527.751657
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504547.73274,
+            "btm_resp": 1797504547.73303,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504547.727233,
+            "nr_resp": 1797504547.727422
+          },
+          {
+            "btm_candidates": [
+              "02:00:00:00:02:00"
+            ],
+            "btm_mode": 7,
+            "btm_req": 1797504567.998762,
+            "btm_resp": 1797504567.99908,
+            "btm_status": "accept",
+            "btm_target": "02:00:00:00:02:00",
+            "nr_bssids": [
+              "02:00:00:00:02:00",
+              "02:00:00:00:00:00"
+            ],
+            "nr_req": 1797504567.993037,
+            "nr_resp": 1797504567.993222
+          }
+        ]
+      },
+      "capture_drops": 257,
+      "data_ms": {
+        "max": 163.809,
+        "median": 144.356,
+        "min": 5.112,
+        "n": 10
+      },
+      "eap_frames_median": 0.0,
+      "expect": "ft_air",
+      "frames_median": 4.0,
+      "ft_verified": "10/10",
+      "initial_verified": "10/10",
+      "keys_ms": {
+        "max": 4.386,
+        "median": 4.248,
+        "min": 4.029,
+        "n": 10
+      },
+      "method": "btm",
+      "mode": "psk",
+      "roams_expected_kind": 10,
+      "samples": [
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 152.426,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.326,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 160.339,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.19,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 5.575,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.259,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 5.112,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.153,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 156.689,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.272,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 131.861,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.072,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 5.428,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.349,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 163.809,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.029,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 136.285,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.238,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 156.677,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.386,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        }
+      ],
+      "sessions": 10,
+      "title": "FT-PSK, 802.11k neighbor report + 802.11v BTM-steered roam",
+      "wall_ms": {
+        "max": 93.963,
+        "median": 73.413,
+        "min": 52.72,
+        "n": 10
+      }
+    },
+    "ft_psk_ds": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 0,
+      "data_ms": {
+        "max": 140.675,
+        "median": 121.57,
+        "min": 73.087,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "ft_ds",
+      "frames_median": 4.0,
+      "ft_verified": "24/24",
+      "initial_verified": "2/2",
+      "keys_ms": {
+        "max": 138.745,
+        "median": 119.891,
+        "min": 71.123,
+        "n": 24
+      },
+      "method": "ft_ds",
+      "mode": "psk",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [],
+          "data_ms": 73.087,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 71.123,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 88.071,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 86.275,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 104.107,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 102.646,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 140.675,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 138.745,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 128.225,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 126.334,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 135.203,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 132.937,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 121.128,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 119.467,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 79.02,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 78.196,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 132.545,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 131.132,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 82.065,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 80.175,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 90.115,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 89.214,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 125.08,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 123.428,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 90.113,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 88.242,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 104.809,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 103.123,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 113.074,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 111.127,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 134.652,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 133.216,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 115.737,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 114.532,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 127.132,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 125.658,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 128.763,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 127.729,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 135.217,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 133.679,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 132.494,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 131.203,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 122.011,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 120.315,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 101.21,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 99.441,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 123.766,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 121.898,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        }
+      ],
+      "sessions": 2,
+      "title": "FT-PSK, FT over the DS",
+      "wall_ms": {
+        "max": 141.159,
+        "median": 123.466,
+        "min": 73.339,
+        "n": 24
+      }
+    },
+    "ft_rrkey_mismatch": {
+      "attempt_outcomes": [
+        "connected_other"
+      ],
+      "attempts": 5,
+      "capture_drops": 0,
+      "data_ms": null,
+      "eap_frames_median": null,
+      "expect": "fail",
+      "frames_median": null,
+      "ft_verified": "-",
+      "initial_verified": "5/5",
+      "keys_ms": null,
+      "method": "ft_air",
+      "mode": "psk",
+      "roams_expected_kind": 0,
+      "samples": [
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 15.425,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 13.624,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 18.625,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 17.084,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 21.964,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 20.975,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 52.382,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 30.274,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2,
+            2,
+            2
+          ],
+          "data_ms": null,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": "abandoned",
+          "frames": 3,
+          "keys_ms": null,
+          "kind": "ft_air",
+          "ok": false,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 15.065,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 13.421,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        }
+      ],
+      "sessions": 5,
+      "title": "FT-PSK, mismatched R0KH/R1KH keys between the APs",
+      "wall_ms": null
+    },
+    "ft_sae_air": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 4,
+      "data_ms": {
+        "max": 42.01,
+        "median": 22.755,
+        "min": 5.879,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "ft_air",
+      "frames_median": 4.0,
+      "ft_verified": "24/24",
+      "initial_verified": "2/2",
+      "keys_ms": {
+        "max": 37.987,
+        "median": 21.087,
+        "min": 4.303,
+        "n": 24
+      },
+      "method": "ft_air",
+      "mode": "sae",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 5.879,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 4.303,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 27.066,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.79,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 18.366,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 16.318,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 41.005,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 32.666,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 25.947,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.504,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 30.334,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.24,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 30.113,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.061,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 15.805,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.279,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 34.326,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 32.365,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 26.432,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.367,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 17.896,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 16.564,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 27.048,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 24.765,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 22.209,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 19.49,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 23.301,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 21.859,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 33.578,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 32.258,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 14.22,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.478,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 18.14,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 16.261,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 22.138,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.315,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 22.071,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 20.279,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 13.523,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.248,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 13.543,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.302,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 30.231,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 28.134,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 42.01,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 37.987,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            2
+          ],
+          "data_ms": 14.298,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 12.399,
+          "kind": "ft_air",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        }
+      ],
+      "sessions": 2,
+      "title": "FT-SAE, FT over the air",
+      "wall_ms": {
+        "max": 141.841,
+        "median": 107.931,
+        "min": 78.533,
+        "n": 24
+      }
+    },
+    "ft_sae_ds": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 12,
+      "data_ms": {
+        "max": 171.217,
+        "median": 124.927,
+        "min": 72.039,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "ft_ds",
+      "frames_median": 4.0,
+      "ft_verified": "24/24",
+      "initial_verified": "2/2",
+      "keys_ms": {
+        "max": 169.165,
+        "median": 123.499,
+        "min": 70.797,
+        "n": 24
+      },
+      "method": "ft_ds",
+      "mode": "sae",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [],
+          "data_ms": 94.931,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 93.15,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 115.094,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 113.322,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 135.507,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 134.482,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 107.927,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 106.028,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 122.142,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 120.967,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 118.673,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 117.428,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 119.421,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 117.598,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 123.65,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 122.025,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 170.742,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 169.165,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 119.236,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 117.326,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 141.376,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 139.758,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 117.678,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 116.602,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 72.039,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 70.797,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 146.641,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 145.604,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 126.204,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 124.973,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 129.363,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 127.056,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 103.505,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 102.058,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 163.578,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 162.39,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 154.666,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 153.53,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 158.604,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 157.376,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 105.122,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 104.07,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 145.017,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 143.448,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 135.246,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 133.11,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [],
+          "data_ms": 171.217,
+          "dst": "02:00:00:00:00:00",
+          "eap_frames": 0,
+          "eapol_keys": [],
+          "failed_by": null,
+          "frames": 4,
+          "keys_ms": 164.513,
+          "kind": "ft_ds",
+          "ok": true,
+          "src": "02:00:00:00:02:00",
+          "status": null
+        }
+      ],
+      "sessions": 2,
+      "title": "FT-SAE, FT over the DS",
+      "wall_ms": {
+        "max": 175.638,
+        "median": 127.261,
+        "min": 73.437,
+        "n": 24
+      }
+    },
+    "full_eap": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 0,
+      "data_ms": {
+        "max": 82.494,
+        "median": 61.351,
+        "min": 36.732,
+        "n": 24
+      },
+      "eap_frames_median": 11.0,
+      "expect": "full",
+      "frames_median": 19.0,
+      "ft_verified": "-",
+      "initial_verified": "-",
+      "keys_ms": {
+        "max": 81.395,
+        "median": 60.78,
+        "min": 35.742,
+        "n": 24
+      },
+      "method": "full",
+      "mode": "eap",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 65.408,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 64.389,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 66.709,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 65.566,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 82.494,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 81.395,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 57.73,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 56.605,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 63.982,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 63.28,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 36.732,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 35.742,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 60.466,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 60.206,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 57.876,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 56.777,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 62.236,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 61.354,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 58.997,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 58.128,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 58.317,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 57.256,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 66.646,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 66.001,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 58.952,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 57.808,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 49.66,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 48.717,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 59.758,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 58.094,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 77.576,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 76.403,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 56.257,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 55.432,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 64.771,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 64.589,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 60.247,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 59.519,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 69.331,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 68.375,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 48.533,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 47.72,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 67.353,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 66.744,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 64.948,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 64.148,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 65.593,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 11,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 19,
+          "keys_ms": 64.863,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        }
+      ],
+      "sessions": 24,
+      "title": "WPA2-Enterprise, full EAP-TLS + 4-way on every roam",
+      "wall_ms": {
+        "max": 188.282,
+        "median": 147.861,
+        "min": 115.844,
+        "n": 24
+      }
+    },
+    "full_psk": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 7,
+      "data_ms": {
+        "max": 39.526,
+        "median": 29.95,
+        "min": 18.12,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "full",
+      "frames_median": 8.0,
+      "ft_verified": "-",
+      "initial_verified": "-",
+      "keys_ms": {
+        "max": 37.513,
+        "median": 28.961,
+        "min": 17.195,
+        "n": 24
+      },
+      "method": "full",
+      "mode": "psk",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 22.017,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 20.864,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 21.541,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 20.809,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 30.046,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 28.894,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 37.632,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 36.798,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 37.522,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 36.806,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 29.772,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 28.681,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 21.275,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 20.846,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 29.21,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 28.787,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 25.381,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 24.539,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 33.967,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 32.857,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 22.721,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 21.274,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 33.45,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 32.847,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 30.163,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 29.028,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 29.855,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 29.07,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 25.802,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 25.081,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 25.924,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 24.965,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 30.518,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 29.227,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 34.059,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 32.761,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 39.526,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 37.418,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 18.12,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 17.195,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 37.894,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 36.478,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 38.942,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 37.513,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 26.578,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 25.416,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            0
+          ],
+          "data_ms": 30.777,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 8,
+          "keys_ms": 30.096,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        }
+      ],
+      "sessions": 24,
+      "title": "WPA2-PSK, full reassociation (open auth + 4-way)",
+      "wall_ms": {
+        "max": 148.6,
+        "median": 103.478,
+        "min": 62.441,
+        "n": 24
+      }
+    },
+    "full_sae": {
+      "attempt_outcomes": [
+        "connected"
+      ],
+      "attempts": 24,
+      "capture_drops": 10,
+      "data_ms": {
+        "max": 73.327,
+        "median": 57.842,
+        "min": 34.035,
+        "n": 24
+      },
+      "eap_frames_median": 0.0,
+      "expect": "full",
+      "frames_median": 10.0,
+      "ft_verified": "-",
+      "initial_verified": "-",
+      "keys_ms": {
+        "max": 73.104,
+        "median": 56.86,
+        "min": 32.812,
+        "n": 24
+      },
+      "method": "full",
+      "mode": "sae",
+      "roams_expected_kind": 24,
+      "samples": [
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 58.435,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 57.146,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 73.327,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 73.104,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 62.003,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 60.898,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 45.028,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 44.77,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 41.853,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 41.279,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 52.919,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 52.736,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 53.611,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 52.841,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 65.505,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 64.839,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 57.67,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 56.817,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 61.449,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 60.831,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 45.819,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 44.956,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 64.988,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 64.498,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 58.014,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 56.903,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 54.913,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 53.867,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 61.596,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 60.903,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 58.109,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 56.985,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 34.035,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 32.812,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 41.543,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 40.847,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 46.137,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 44.874,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 61.406,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 61.2,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 45.467,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 44.989,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 65.447,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 64.864,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 49.327,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 48.86,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        },
+        {
+          "auth_algs": [
+            3,
+            3
+          ],
+          "data_ms": 62.266,
+          "dst": "02:00:00:00:02:00",
+          "eap_frames": 0,
+          "eapol_keys": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ],
+          "failed_by": null,
+          "frames": 10,
+          "keys_ms": 61.083,
+          "kind": "full",
+          "ok": true,
+          "src": "02:00:00:00:00:00",
+          "status": null
+        }
+      ],
+      "sessions": 24,
+      "title": "WPA3-SAE, full reassociation (SAE + 4-way)",
+      "wall_ms": {
+        "max": 185.973,
+        "median": 143.015,
+        "min": 93.16,
+        "n": 24
+      }
+    }
+  },
+  "environment": {
+    "date_utc": "2026-12-17T10:51:52Z",
+    "freeradius": "radiusd: FreeRADIUS Version 3.2.5",
+    "hostapd": "hostapd v2.10",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python": "3.12.3",
+    "radios": "mac80211_hwsim radios=3 (AP1 ch 1, STA, AP2 ch 11) + hwsim0 monitor",
+    "wpa_supplicant": "wpa_supplicant v2.10"
+  },
+  "failures": {
+    "ft_disabled_target": {
+      "capture": "full roam to the target: auth alg [0], reassoc without FTE, 4-way M1-M2-M3-M4",
+      "evidence": [],
+      "outcomes": [
+        "connected"
+      ],
+      "sessions": 5
+    },
+    "ft_md_mismatch": {
+      "capture": "3 FT Auth requests (alg 2, MDID c3d4) to the target, 0 answered; then a successful full association with the previous AP (auth alg [0], 4-way M1-M2-M3-M4)",
+      "evidence": [
+        "wlan1: SME: FT mobility domain c3d4",
+        "wlan1: SME: Trying to use FT over-the-air",
+        "wlan1: SME: Authentication timed out",
+        "Added BSSID 02:00:00:00:02:00 into ignore list, ignoring for 10 seconds",
+        "FT: No PMK-R1 available in local cache for the requested PMKR1Name"
+      ],
+      "outcomes": [
+        "connected_other"
+      ],
+      "sessions": 5
+    },
+    "ft_rrkey_mismatch": {
+      "capture": "3 FT Auth requests (alg 2, MDID a1b2) to the target, 0 answered; then a successful full association with the previous AP (auth alg [0], 4-way M1-M2-M3-M4)",
+      "evidence": [
+        "wlan1: SME: FT mobility domain a1b2",
+        "wlan1: SME: Trying to use FT over-the-air",
+        "wlan1: SME: Authentication timed out",
+        "Added BSSID 02:00:00:00:02:00 into ignore list, ignoring for 10 seconds",
+        "FT(RRB): Failed to decrypt",
+        "FT: No PMK-R1 available in local cache for the requested PMKR1Name"
+      ],
+      "outcomes": [
+        "connected_other"
+      ],
+      "sessions": 5
+    }
+  },
+  "tests": {
+    "test_btm_steered_roam[ft_psk_btm]": "passed",
+    "test_ft_attempt_unanswered_then_fallback[ft_md_mismatch]": "passed",
+    "test_ft_attempt_unanswered_then_fallback[ft_rrkey_mismatch]": "passed",
+    "test_ft_disabled_target_full_roam[ft_disabled_target]": "passed",
+    "test_ft_key_hierarchy_verifies[ft_eap_air]": "passed",
+    "test_ft_key_hierarchy_verifies[ft_eap_ds]": "passed",
+    "test_ft_key_hierarchy_verifies[ft_psk_air]": "passed",
+    "test_ft_key_hierarchy_verifies[ft_psk_btm]": "passed",
+    "test_ft_key_hierarchy_verifies[ft_psk_ds]": "passed",
+    "test_ft_key_hierarchy_verifies[ft_sae_air]": "passed",
+    "test_ft_key_hierarchy_verifies[ft_sae_ds]": "passed",
+    "test_ft_over_ds_action_frames_in_clear[ft_psk_ds]": "passed",
+    "test_ft_roam_frames[ft_eap_air]": "passed",
+    "test_ft_roam_frames[ft_eap_ds]": "passed",
+    "test_ft_roam_frames[ft_psk_air]": "passed",
+    "test_ft_roam_frames[ft_psk_btm]": "passed",
+    "test_ft_roam_frames[ft_psk_ds]": "passed",
+    "test_ft_roam_frames[ft_sae_air]": "passed",
+    "test_ft_roam_frames[ft_sae_ds]": "passed",
+    "test_ft_wrong_passphrase_does_not_verify[ft_psk_air]": "passed",
+    "test_full_psk_roam_mics_verify[ft_disabled_target]": "passed",
+    "test_full_psk_roam_mics_verify[full_psk]": "passed",
+    "test_full_roam_costs_more_frames_than_ft[ft_disabled_target]": "passed",
+    "test_full_roam_costs_more_frames_than_ft[full_eap]": "passed",
+    "test_full_roam_costs_more_frames_than_ft[full_psk]": "passed",
+    "test_full_roam_costs_more_frames_than_ft[full_sae]": "passed",
+    "test_full_roam_reauthenticates[ft_disabled_target]": "passed",
+    "test_full_roam_reauthenticates[full_eap]": "passed",
+    "test_full_roam_reauthenticates[full_psk]": "passed",
+    "test_full_roam_reauthenticates[full_sae]": "passed",
+    "test_handoff_kind_and_alternation[ft_disabled_target]": "passed",
+    "test_handoff_kind_and_alternation[ft_eap_air]": "passed",
+    "test_handoff_kind_and_alternation[ft_eap_ds]": "passed",
+    "test_handoff_kind_and_alternation[ft_psk_air]": "passed",
+    "test_handoff_kind_and_alternation[ft_psk_btm]": "passed",
+    "test_handoff_kind_and_alternation[ft_psk_ds]": "passed",
+    "test_handoff_kind_and_alternation[ft_sae_air]": "passed",
+    "test_handoff_kind_and_alternation[ft_sae_ds]": "passed",
+    "test_handoff_kind_and_alternation[full_eap]": "passed",
+    "test_handoff_kind_and_alternation[full_psk]": "passed",
+    "test_handoff_kind_and_alternation[full_sae]": "passed",
+    "test_mde_over_ds_bit[ft_eap_air]": "passed",
+    "test_mde_over_ds_bit[ft_eap_ds]": "passed",
+    "test_mde_over_ds_bit[ft_psk_air]": "passed",
+    "test_mde_over_ds_bit[ft_psk_btm]": "passed",
+    "test_mde_over_ds_bit[ft_psk_ds]": "passed",
+    "test_mde_over_ds_bit[ft_sae_air]": "passed",
+    "test_mde_over_ds_bit[ft_sae_ds]": "passed",
+    "test_roam_attempt_outcomes[ft_disabled_target]": "passed",
+    "test_roam_attempt_outcomes[ft_eap_air]": "passed",
+    "test_roam_attempt_outcomes[ft_eap_ds]": "passed",
+    "test_roam_attempt_outcomes[ft_md_mismatch]": "passed",
+    "test_roam_attempt_outcomes[ft_psk_air]": "passed",
+    "test_roam_attempt_outcomes[ft_psk_btm]": "passed",
+    "test_roam_attempt_outcomes[ft_psk_ds]": "passed",
+    "test_roam_attempt_outcomes[ft_rrkey_mismatch]": "passed",
+    "test_roam_attempt_outcomes[ft_sae_air]": "passed",
+    "test_roam_attempt_outcomes[ft_sae_ds]": "passed",
+    "test_roam_attempt_outcomes[full_eap]": "passed",
+    "test_roam_attempt_outcomes[full_psk]": "passed",
+    "test_roam_attempt_outcomes[full_sae]": "passed"
+  }
+}
