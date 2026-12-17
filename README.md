@@ -244,7 +244,10 @@ No bridge or wired DS is needed.
     to the current AP. For a full roam it is the Open System or SAE Authentication.
   * "Keys installed": the Reassociation Response for FT (no 4-way handshake), and 4-way
     message 4 for a full roam.
-  * "First data": the probe's first protected frame through the target.
+  * "First data": the first protected data frame from the STA through the target that is
+    in the capture. That is normally the probe, and sometimes an IPv6 MLD report from the
+    STA's kernel that went out just before it. Because tcpdump can drop frames (see below),
+    this is the first *captured* data frame, so it is an upper bound on when data resumed.
   * The time between the control command and the first frame (the supplicant's own
     scheduling) is **not** included.
 
@@ -262,7 +265,8 @@ No bridge or wired DS is needed.
     Reassociation Request.
   * Both FTE MICs (AES-128-CMAC, transaction sequence 5 and 6) verify.
   * The first data frame through the target **decrypts under the derived TK** (CCMP MIC
-    verified) and contains the probe payload.
+    verified) to an IPv6 frame. Usually that is the probe payload, and sometimes the kernel's
+    MLD report.
 
   For the initial (mobility-domain) association, the M2/M3/M4 MICs verify under the FT PTK.
   FT-SAE uses key descriptor version 0 ("AKM-defined", AES-CMAC for AKM 9), and the MICs are
@@ -306,7 +310,8 @@ under the TK) verified in every session of every FT case (2/2 per FT case, 10/10
 **Reading the numbers**
 * Over the air, FT needs 4 frames and no 4-way handshake. In this setup its median is close
   to a full PSK reassociation (8 frames), and about 2.7× faster than a full SAE or EAP-TLS
-  roam. Most of the spread comes from host scheduling: the minimum FT handoff is about 4 ms
+  roam in this run (2.2–2.8× across three full runs on the same day: FT over the air 20–26 ms
+  median, full SAE 45–57 ms, full EAP-TLS 53–61 ms). Most of the spread comes from host scheduling: the minimum FT handoff is about 4 ms
   in every security mode.
 * FT over the DS was the **slowest** here. In the supplicant log, most of the extra time
   falls between the FT Action Response and the Reassociation Request, inside the kernel's
@@ -314,14 +319,22 @@ under the TK) verified in every session of every FT case (2/2 per FT case, 10/10
   50–60 ms). Over the air, the FT Authentication exchange has already brought the STA onto the
   target's channel. This is an observation about mac80211/hwsim in this setup, not a property
   of FT-over-DS.
-* For `ft_psk_btm`, "first data" is much later than the key setup. The probe's first
-  protected frame through AP2 appeared well after the Reassociation Response. This run did
-  not find out why.
+* For `ft_psk_btm`, "first data" is much later than the key setup. The supplicant log of a
+  later run shows why. With the transition, wpa_supplicant 2.10 also queues a scan
+  ("Starting AP scan for wildcard SSID"). That scan starts about 60 ms after the connection
+  completes, and the STA spends most of it off channel: the capture shows probe requests and
+  then a QoS Null frame before data resumes. The BTM numbers in the table were recorded
+  while the probe ran for only 250 ms after the connection. In one later run, one of 10
+  sessions had no data frame through AP2 inside that window, so the BTM case now keeps the
+  probe running for 2 s (`BTM_DATA_WINDOW` in `wlab/roam_lab.py`). Two BTM-only runs with
+  that change passed 20 of 20 sessions. A few sessions showed about 1.1 s to first data, and
+  those sessions had about 1,100 tcpdump drops each, so the value is an upper bound.
 * tcpdump reported kernel drops during the 1 kHz probe bursts (for example 257 frames over the
   10 BTM sessions and 75 in `ft_eap_air`). None of them removed a handoff frame in this run:
-  every roam in the table is complete in the capture. In an earlier run one M4 was lost this way. The
-  tests accept at most one such gap per case, and only when tcpdump reports drops and hostapd
-  logged the frame as received.
+  every roam in the table is complete in the capture. In an earlier run one M4 was lost this
+  way. The tests accept at most one such gap per case, and only for a full roam that has M1–M3
+  but no M4 in the capture, when tcpdump reported drops in that session and hostapd logged M4
+  as received. That roam is left out of the sample count, and no other roam may be missing.
 
 ### Failure and fallback cases (5 sessions each)
 
