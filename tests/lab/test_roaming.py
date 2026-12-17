@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from wlab import action, crypto, dot11, ft, roam
+from wlab import action, ccmp, crypto, dot11, ft, roam
 from wlab.cases import PSK
 from wlab.roam_cases import MDID, OTHER_MDID, ROAM_BY_NAME
 
@@ -41,13 +41,19 @@ def _complete(name, r, cap):
                 and h.key_labels == ["M1", "M2", "M3"]:
             ap_log = (Path(r.dir) / "hostapd.log").read_text(errors="replace")
             assert "received EAPOL-Key frame (4/4 Pairwise)" in ap_log
-            _LOST.setdefault(name, []).append((r.session, h.dst))
+            _LOST.setdefault(name, set()).add((r.session, round(h.t_start, 6)))
             continue
         keep.append(h)
-    assert len(_LOST.get(name, [])) <= 1, _LOST
+    assert len(_LOST.get(name, ())) <= 1, _LOST
     return keep
 
 
+def _lost_in(name, session):
+    return sum(1 for s, _ in _LOST.get(name, ()) if s == session)
+
+
+# case -> {(session, handoff start)}: a set, because several tests call
+# _complete on the same capture and one gap must not be counted twice
 _LOST: dict = {}
 
 
@@ -68,10 +74,11 @@ def test_handoff_kind_and_alternation(name, roam_runs, roam_caps):
     c = ROAM_BY_NAME[name]
     for r, cap in zip(roam_runs[name], roam_caps[name]):
         rs = _complete(name, r, cap)
-        if not rs and r.capture_drops:
+        # only a roam excused by _complete (tcpdump drop, hostapd saw M4) may be missing
+        assert len(rs) == c.roams - _lost_in(name, r.session), [(h.kind, h.ok) for h in rs]
+        if not rs:
             continue
         assert [h.kind for h in rs] == [c.expect] * len(rs), [(h.kind, h.ok) for h in rs]
-        assert len(rs) == c.roams or r.capture_drops
         assert all(h.ok for h in rs)
         # alternates AP1 -> AP2 -> AP1 ... and matches what was commanded
         if len(rs) == c.roams:
@@ -146,7 +153,11 @@ def test_ft_key_hierarchy_verifies(name, roam_caps):
         assert len(pairs) == 1 + ROAM_BY_NAME[name].roams
         for h, chk in pairs[1:]:
             assert chk is not None and chk.all_ok, (h.kind, chk)
-            assert chk.probe_seen
+            # the first protected data frame through the target is normally the
+            # probe; the STA's kernel may send an IPv6 MLD report first.  Either
+            # way it must decrypt to an LLC/SNAP IPv6 frame under the derived TK
+            pt = ccmp.decrypt(h.data_frame, chk.keys.tk)
+            assert pt is not None and pt.startswith(bytes.fromhex("aaaa0300000086dd"))
             if ROAM_BY_NAME[name].method == "ft_ds" and ROAM_BY_NAME[name].mode != "psk":
                 assert chk.ds_action_decrypted is True
 
@@ -180,11 +191,11 @@ def test_full_roam_reauthenticates(name, roam_runs, roam_caps):
 
 
 @pytest.mark.parametrize("name", _only(FULL, "full_psk", "ft_disabled_target"))
-def test_full_psk_roam_mics_verify(name, roam_caps):
+def test_full_psk_roam_mics_verify(name, roam_runs, roam_caps):
     """Non-FT WPA2-PSK roam: PMK from the passphrase, PTK per 4-way."""
     from wlab import analyze
-    for cap in roam_caps[name]:
-        for h in _roams(cap):
+    for r, cap in zip(roam_runs[name], roam_caps[name]):
+        for h in _complete(name, r, cap):
             sub = analyze.Capture(frames=h.frames, ap=h.dst, ssid="wlab", keys=h.keys)
             res = crypto.check_psk_handshake(sub, PSK)
             assert [(r[0], r[2]) for r in res] == [("M2", True), ("M3", True), ("M4", True)]

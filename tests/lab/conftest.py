@@ -9,7 +9,6 @@ results/roaming.md + roaming.json."""
 from __future__ import annotations
 
 import os
-from pathlib import Path
 from typing import Dict, List
 
 import pytest

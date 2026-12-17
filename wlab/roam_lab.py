@@ -133,6 +133,8 @@ class RoamRunResult:
         return asdict(self)
 
 
+BTM_DATA_WINDOW = 2.0      # s of probe traffic after CTRL-EVENT-CONNECTED (btm only)
+
 ROAM_FAIL_EVENTS = ["CTRL-EVENT-AUTH-REJECT", "CTRL-EVENT-ASSOC-REJECT", "CTRL-EVENT-DISCONNECTED"]
 
 
@@ -397,7 +399,11 @@ class RoamRun(lab.Run):
                     n2, line2, _ = self._wait_after(wlog, off, ["CTRL-EVENT-CONNECTED"], c.roam_timeout)
                     if line2:
                         att.events.append(line2.strip())
-                time.sleep(0.25)                       # data through the new AP
+                # data through the new AP.  After a BTM-steered roam wpa_supplicant 2.10
+                # runs the scan it queued with the transition right after connecting;
+                # the STA is off channel for most of it and the data path can stay idle
+                # for several hundred ms, so the probe runs longer there
+                time.sleep(BTM_DATA_WINDOW if c.method == "btm" else 0.25)
                 probe.stop()
                 res.attempts.append(asdict(att))
                 if att.outcome == "connected":
