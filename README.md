@@ -16,6 +16,10 @@ It covers:
   key descriptor.
 * **Failures**: wrong PSK, wrong SAE password, expired / revoked (CRL) / untrusted-CA client
   certificate, RADIUS server down, and an AP that requires PMF with a STA that has PMF off
+* **Roaming (802.11r/k/v)** on three radios: FT over the air and over the DS for FT-PSK,
+  FT-SAE and FT-EAP against full reassociations, an 802.11k/v BTM-steered roam, handoff
+  timing, and an offline check of the FT key hierarchy and FTE MICs. See
+  [Roaming (802.11r/k/v)](#roaming-80211rkv)
 
 > Simulated radios only. There is no RF, no real access points or clients, and no testing of
 > any third-party network. This is a learning and test harness, not a security product.
@@ -195,8 +199,157 @@ Median frame counts per run (hwsim0, retries de-duplicated).
 | freeradius | radiusd: FreeRADIUS Version 3.2.5 |
 | radios | mac80211_hwsim (2 radios used + hwsim0 monitor) |
 
-Tests: 51 unit tests (parser, crypto, fixtures; no root needed) and 55 hwsim
-end-to-end tests.
+Tests: 85 unit tests (parser, crypto, FT/CCMP, fixtures; no root needed), 55 hwsim
+end-to-end tests for the single-AP bench, and 61 for roaming (`results/roam_lab_tests.txt`).
+
+## Roaming (802.11r/k/v)
+
+A second bench, on **three** hwsim radios: two APs with the same SSID and mobility domain
+(`a1b2`) on different channels, and one STA. Both APs run in **one hostapd process**
+(`hostapd hostapd1.conf hostapd2.conf`), so the FT Remote Request Broker messages (PMK-R1
+pull from the R0KH, FT-over-DS forwarding) are passed between the two BSSs inside hostapd.
+No bridge or wired DS is needed.
+
+```
+   AP1  wlan0  ch 1   nas_identifier=ap1.wlab.test  (R0KH-ID)  r1_key_holder=<BSSID>
+   STA  wlan1                                  wpa_supplicant, bssid_hint=AP1
+   AP2  wlan2  ch 11  nas_identifier=ap2.wlab.test             r0kh/r1kh: the other AP, 256-bit key
+   hwsim0  monitor  ─► tcpdump ─► wlab.roam (handoffs, timing) + wlab.ft (key hierarchy, FTE MIC)
+                                  + wlab.ccmp (decrypt the first data frame with the derived TK)
+```
+
+### Method
+
+* **Deterministic triggers.** hostapd and wpa_supplicant get a control interface in the run
+  directory, owned by the invoking user's group. The lab talks to it as that user (no extra
+  sudo). The triggers are:
+  * `ROAM <bssid>` on the STA: FT over the air when the target is in the same mobility
+    domain, a full reassociation otherwise.
+  * `FT_DS <bssid>`: FT over the DS.
+  * 802.11k/v: the STA sends `NEIGHBOR_REP_REQUEST`, then hostapd sends `BSS_TM_REQ` with
+    the other AP as the only candidate (preference 255, Disassociation Imminent).
+  * Varying the hwsim signal was not used. hwsim derives RSSI from the sender's TX power,
+    and changing that needs `iw ... set txpower`, a privileged operation this lab does not do.
+* **FT cases**: 2 sessions × 12 roams, alternating AP1→AP2→AP1. The first roam to AP2 in a
+  session includes the PMK-R1 pull from AP1. **Full cases**: 24 sessions × 1 roam (AP1→AP2),
+  so the target never holds a cached PMKSA and every sample is a complete SAE or EAP-TLS
+  authentication. (The supplicant's `PMKSA_FLUSH` cannot be used for this: flushing the
+  current PMKSA deauthenticates the STA.) **BTM**: 10 sessions × 1 roam.
+* **Data probe.** During each roam the lab sends one UDP datagram per millisecond to
+  `ff02::1` on the STA interface (an ordinary unprivileged socket). The first CCMP-protected
+  data frame from the STA to the target therefore marks when the data path is back.
+* **Timing** comes from hwsim0 capture timestamps.
+  * Start: the STA's first frame of the transition. For FT over the air that is the FT
+    Authentication request (auth algorithm 2). For FT over the DS it is the FT Action Request
+    to the current AP. For a full roam it is the Open System or SAE Authentication.
+  * "Keys installed": the Reassociation Response for FT (no 4-way handshake), and 4-way
+    message 4 for a full roam.
+  * "First data": the probe's first protected frame through the target.
+  * The time between the control command and the first frame (the supplicant's own
+    scheduling) is **not** included.
+
+### What is verified from the capture (`wlab/ft.py`, `wlab/roam.py`, `wlab/ccmp.py`)
+
+* **FT frames**:
+  * auth algorithm 2 (over the air), or FT Request/Response Action frames through the
+    current AP (over the DS)
+  * the Reassociation Request/Response with RSNE (PMKID list), MDE (MDID, FT-over-DS bit) and
+    FTE (MIC control, MIC, ANonce, SNonce, R0KH-ID, R1KH-ID, GTK/IGTK subelements)
+  * exactly 4 management frames per FT handoff, with no EAP, no SAE and no EAPOL-Key
+* **FT key hierarchy**, re-derived offline per 802.11r: XXKey → PMK-R0/PMKR0Name →
+  PMK-R1/PMKR1Name → PTK/PTKName. For every FT handoff:
+  * PMKR0Name matches the PMKID in the STA's FT request, and PMKR1Name matches the one in its
+    Reassociation Request.
+  * Both FTE MICs (AES-128-CMAC, transaction sequence 5 and 6) verify.
+  * The first data frame through the target **decrypts under the derived TK** (CCMP MIC
+    verified) and contains the probe payload.
+
+  For the initial (mobility-domain) association, the M2/M3/M4 MICs verify under the FT PTK.
+  FT-SAE uses key descriptor version 0 ("AKM-defined", AES-CMAC for AKM 9), and the MICs are
+  checked here as well. With PMF (FT-SAE, FT-EAP) the FT Action frames are CCMP-protected, and
+  they are decrypted with the TK of the previous association before they are checked. XXKey
+  comes from the passphrase for FT-PSK. For FT-SAE and FT-EAP it is read from the lab's own
+  `wpa_supplicant -K` debug log (throwaway keys, `run/` is gitignored). The derivation itself
+  is cross-checked against hostapd's own FT debug output in a unit test.
+* **Full roams**: SAE commit+confirm or EAP-TLS, then M1–M4. For WPA2-PSK the MICs verify
+  under the passphrase.
+* **802.11k/v**: the Neighbor Report response lists AP2, the BTM Request carries the
+  candidate list (AP2) with the preferred-list and disassociation-imminent bits set, and the
+  BTM Response is "accept" with target AP2. An FT roam to AP2 follows.
+
+### Results (`results/roaming.md`, 2026-12-17 run)
+
+Median (min-max), in ms, over every roam of the expected kind.
+
+| case | security | transition | roams | first roam frame → keys installed | first roam frame → first protected data via target | mgmt+EAPOL frames | EAP frames | FT hierarchy verified |
+|---|---|---|---|---|---|---|---|---|
+| `ft_psk_air` | WPA2-PSK (FT-PSK) | FT over the air | 24 | 20.304 (4.136-32.228) | 22.250 (5.613-33.627) | 4 | 0 | 24/24 |
+| `ft_psk_ds` | WPA2-PSK (FT-PSK) | FT over the DS | 24 | 119.891 (71.123-138.745) | 121.570 (73.087-140.675) | 4 | 0 | 24/24 |
+| `full_psk` | WPA2-PSK | full reassociation | 24 | 28.961 (17.195-37.513) | 29.950 (18.120-39.526) | 8 | 0 | - |
+| `ft_sae_air` | WPA3-SAE (FT-SAE) | FT over the air | 24 | 21.087 (4.303-37.987) | 22.755 (5.879-42.010) | 4 | 0 | 24/24 |
+| `ft_sae_ds` | WPA3-SAE (FT-SAE) | FT over the DS | 24 | 123.499 (70.797-169.165) | 124.927 (72.039-171.217) | 4 | 0 | 24/24 |
+| `full_sae` | WPA3-SAE | full SAE + 4-way | 24 | 56.860 (32.812-73.104) | 57.842 (34.035-73.327) | 10 | 0 | - |
+| `ft_eap_air` | 802.1X (FT-EAP) | FT over the air | 24 | 21.913 (4.308-40.560) | 24.753 (6.185-44.804) | 4 | 0 | 24/24 |
+| `ft_eap_ds` | 802.1X (FT-EAP) | FT over the DS | 24 | 117.151 (55.343-187.962) | 118.934 (57.622-189.830) | 4 | 0 | 24/24 |
+| `full_eap` | 802.1X EAP-TLS | full EAP-TLS + 4-way | 24 | 60.780 (35.742-81.395) | 61.351 (36.732-82.494) | 19 | 11 | - |
+| `ft_psk_btm` | FT-PSK, BTM-steered | FT over the air | 10 | 4.248 (4.029-4.386) | 144.356 (5.112-163.809) | 4 | 0 | 10/10 |
+
+The initial FT association (4-way MICs under the FT PTK, PMKR1Name in M2, first data frame
+under the TK) verified in every session of every FT case (2/2 per FT case, 10/10 BTM, and
+5/5 in each failure case).
+
+802.11k/v (`ft_psk_btm`):
+* Neighbor Report request→response: 0.192 (0.175-0.792) ms
+* BTM Request→Response: 0.301 (0.242-0.535) ms, status accept
+* BTM Response→first FT Authentication: 53.034 (34.584-74.903) ms
+
+**Reading the numbers**
+* Over the air, FT needs 4 frames and no 4-way handshake. In this setup its median is close
+  to a full PSK reassociation (8 frames), and about 2.7× faster than a full SAE or EAP-TLS
+  roam. Most of the spread comes from host scheduling: the minimum FT handoff is about 4 ms
+  in every security mode.
+* FT over the DS was the **slowest** here. In the supplicant log, most of the extra time
+  falls between the FT Action Response and the Reassociation Request, inside the kernel's
+  association call (`nl80211: Associate` → `Association request send successfully`, about
+  50–60 ms). Over the air, the FT Authentication exchange has already brought the STA onto the
+  target's channel. This is an observation about mac80211/hwsim in this setup, not a property
+  of FT-over-DS.
+* For `ft_psk_btm`, "first data" is much later than the key setup. The probe's first
+  protected frame through AP2 appeared well after the Reassociation Response. This run did
+  not find out why.
+* tcpdump reported kernel drops during the 1 kHz probe bursts (for example 257 frames over the
+  10 BTM sessions and 75 in `ft_eap_air`). None of them removed a handoff frame in this run:
+  every roam in the table is complete in the capture. In an earlier run one M4 was lost this way. The
+  tests accept at most one such gap per case, and only when tcpdump reports drops and hostapd
+  logged the frame as received.
+
+### Failure and fallback cases (5 sessions each)
+
+| case | setup | what the capture shows |
+|---|---|---|
+| `ft_md_mismatch` | AP2 in mobility domain `c3d4` | wpa_supplicant 2.10 still tries FT over the air: 3 FT Authentication requests to AP2 (MDE `c3d4`, PMKR0Name from the `a1b2` domain), and AP2 never answers. The STA times out (`SME: Authentication timed out`), puts AP2 on its ignore list for 10 s, and makes a full (initial mobility domain) association with **AP1** (open auth + 4-way) |
+| `ft_rrkey_mismatch` | AP2 holds a different R0KH/R1KH key | same pattern: AP2 has no PMK-R1 and sends a pull to AP1, AP1 logs `FT(RRB): Failed to decrypt`, AP2 never answers the 3 FT Authentication requests, and the STA falls back to a full association with AP1 |
+| `ft_disabled_target` | AP2 is plain WPA-PSK (no MDE), STA allows FT-PSK and WPA-PSK | the roam to AP2 is a full one: open auth, Reassociation Request with AKM PSK and no FTE, 4-way. The MICs verify under the passphrase |
+
+In neither failure case does the STA fall back to a non-FT association with the *target*.
+It returns to the AP it came from.
+
+### Roaming limitations
+
+* **Simulated radios only.** mac80211_hwsim has no RF, no loss, no real channel switching or
+  scan timing, and no driver or firmware offload. All latencies are software-path numbers
+  (hostapd, wpa_supplicant, mac80211, hwsim on one host under load). They are **not
+  representative of real hardware**.
+* The BTM case enables HT on AP2 so that AP2 is the better candidate. wpa_supplicant 2.10
+  keeps its current BSS when the candidate has equal signal and estimated throughput, and
+  hwsim gives both APs the same signal. AP2 is disabled until the STA has joined AP1, and
+  before the BTM Request the STA refreshes AP2's channel with a scan-only request
+  (`SCAN TYPE=ONLY`). A normal scan lets the supplicant move to AP2 on its own.
+* XXKey for FT-SAE and FT-EAP comes from the supplicant's debug log. Only the derivation and
+  the checks after it are independent of the daemons. For FT-PSK the whole chain is derived
+  from the passphrase.
+* No FT resource requests (RIC), no FT-802.1X-SHA384, no OKC/PMKSA-caching comparison, no
+  802.11k beacon reports. One STA and two APs only.
 
 ## Reproduce
 
@@ -211,6 +364,10 @@ scripts/fetch_tools.sh               # hostapd/wpa_supplicant/iw/tcpdump/FreeRAD
 scripts/run_lab.sh                   # loads hwsim if needed, makes a fresh PKI, runs all
                                      # scenarios x5, writes results/
 WLAB_REPEAT=1 WLAB_CASES=wpa3_sae,sae_wrong python3 -m pytest tests/lab -v   # a subset
+scripts/run_roam.sh                  # roaming: needs 3 radios (reloads hwsim with radios=3
+                                     # if fewer), writes results/roaming.md + roaming.json
+WLAB_ROAM_CASES=ft_psk_air,full_psk python3 -m pytest tests/lab/test_roaming.py -v
+python3 scripts/make_roam_fixtures.py run/roam fixtures/roaming
 ```
 
 Per-run artefacts (configs, daemon logs, pcaps) go to `run/lab/<case>/<nn>/`, which is
@@ -230,13 +387,19 @@ from a rogue CA) into `run/pki/` on every lab run. `.gitignore` excludes
 `*.pem *.key *.crt *.csr *.crl *.p12`, and CI greps for PEM headers. The RADIUS shared
 secret is random for each run.
 
+The roaming fixtures (`fixtures/roaming/keys.json`) contain the XXKey of the FT-SAE and
+FT-EAP sessions they were cut from, so that the unit tests can re-derive the FT keys. These
+are lab session keys from a throwaway PKI and the lab passphrase, and they protect nothing
+outside the hwsim bench. The R0KH/R1KH keys are random for each run and are not committed.
+
 ## Limitations
 
 * **Simulated radios only.** mac80211_hwsim is a perfect medium. There is no RF, no loss,
   no interference, no real NIC drivers or firmware offloads, and no vendor interop.
   Timings are not representative of real hardware.
-* Only one AP and one STA, on 2.4 GHz channel 6. No roaming/FT, no OWE, no 6 GHz, no Wi-Fi 7
-  MLO, no WPA3-Enterprise 192-bit, no PEAP/TTLS.
+* The handshake bench uses one AP and one STA on 2.4 GHz channel 6. Roaming has its own
+  two-AP bench (see its limitations above). No OWE, no 6 GHz, no Wi-Fi 7 MLO, no
+  WPA3-Enterprise 192-bit, no PEAP/TTLS.
 * PMF mismatch is shown from the client side only. The stock supplicant never sends the
   association, so the AP's status-31 rejection path is not exercised.
 * Lab captures are MIC-verified offline only for WPA2-PSK (descriptor version 2, HMAC-SHA1).
@@ -252,12 +415,14 @@ secret is random for each run.
 ## Layout
 
 ```
-wlab/          parser (pcap, radiotap, dot11, eapol), crypto, analyze, report, lab runner, cases
-tests/unit/    parser/crypto unit tests + fixture-based tests (CI)
-tests/lab/     hwsim end-to-end tests (need module + sudo)
-scripts/       fetch_tools.sh, gen_certs.sh, run_lab.sh, make_fixtures.py
-fixtures/      10 small pcaps (TLS records stripped)
-results/       tables + summary.json from the last full run
+wlab/          parser (pcap, radiotap, dot11, eapol, action), crypto, ft (802.11r), ccmp,
+               analyze, report, lab runner, cases; roam*, the roaming runner/analysis/report
+tests/unit/    parser/crypto/FT unit tests + fixture-based tests (CI)
+tests/lab/     hwsim end-to-end tests (need module + sudo): test_handshakes, test_roaming
+scripts/       fetch_tools.sh, gen_certs.sh, run_lab.sh, run_roam.sh, make_fixtures.py,
+               make_roam_fixtures.py
+fixtures/      10 small pcaps (TLS records stripped); roaming/: 13 pcaps + keys.json
+results/       tables + summary.json from the last full run; roaming.md/.json
 ```
 
 ## License
