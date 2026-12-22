@@ -260,6 +260,10 @@ fixtures/      10 small pcaps (TLS records stripped)
 results/       tables + summary.json from the last full run
 ```
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+
 ## License
 
 MIT
