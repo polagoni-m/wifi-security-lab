@@ -1,5 +1,9 @@
 # wifi-security-lab
 
+![pytest lab suite on mac80211_hwsim virtual radios](docs/media/demo.gif)
+
+*pytest lab suite checking WPA2-PSK, WPA3-SAE (incl. H2E) and WPA2/WPA3-Enterprise EAP-TLS handshakes plus eight failure cases, run against hostapd, wpa_supplicant and FreeRADIUS on mac80211_hwsim virtual radios (replay of the committed log `results/lab_tests.txt`, sped up; simulated radios only)*
+
 A test bench for 802.11 security handshakes. It runs real `hostapd`, `wpa_supplicant` and
 FreeRADIUS on **`mac80211_hwsim` virtual radios** under WSL2, captures every frame from the
 hwsim monitor interface, and checks each handshake (and each way it can fail) from the pcap
