@@ -2,7 +2,7 @@
 
 ![pytest lab suite on mac80211_hwsim virtual radios](docs/media/demo.gif)
 
-*pytest lab suite checking WPA2-PSK, WPA3-SAE (incl. H2E) and WPA2/WPA3-Enterprise EAP-TLS handshakes plus eight failure cases, run against hostapd, wpa_supplicant and FreeRADIUS on mac80211_hwsim virtual radios (replay of the committed log `results/lab_tests.txt`, sped up; simulated radios only)*
+*pytest lab suite checking WPA2-PSK, WPA3-SAE (incl. H2E) and WPA2/WPA3-Enterprise EAP-TLS handshakes plus seven failure cases, run against hostapd, wpa_supplicant and FreeRADIUS on mac80211_hwsim virtual radios (replay of the committed log `results/lab_tests.txt`, sped up; simulated radios only)*
 
 A test bench for 802.11 security handshakes. It runs real `hostapd`, `wpa_supplicant` and
 FreeRADIUS on **`mac80211_hwsim` virtual radios** under WSL2, captures every frame from the
@@ -239,7 +239,8 @@ secret is random for each run.
 * **Simulated radios only.** mac80211_hwsim is a perfect medium. There is no RF, no loss,
   no interference, no real NIC drivers or firmware offloads, and no vendor interop.
   Timings are not representative of real hardware.
-* Only one AP and one STA, on 2.4 GHz channel 6. No roaming/FT, no OWE, no 6 GHz, no Wi-Fi 7
+* One AP and one STA, on 2.4 GHz channel 6. Roaming (802.11r/k/v, two APs and one STA) is on the
+  [`roaming`](https://github.com/polagoni-m/wifi-security-lab/tree/roaming) branch. No OWE, no 6 GHz, no Wi-Fi 7
   MLO, no WPA3-Enterprise 192-bit, no PEAP/TTLS.
 * PMF mismatch is shown from the client side only. The stock supplicant never sends the
   association, so the AP's status-31 rejection path is not exercised.
